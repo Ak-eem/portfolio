@@ -1,37 +1,9 @@
 [
  {
-  "file": "01-lagoon.webp",
-  "title": "The lagoon at night",
-  "creator": "Una_Clara",
-  "license": "CC BY-SA",
-  "source": "https://www.flickr.com/photos/104985387@N08/16731002236"
- },
- {
-  "file": "02-bridge.webp",
-  "title": "Third mainland bridge",
-  "creator": "Olusegun Aderogba",
-  "license": "CC BY-SA",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=80035977"
- },
- {
-  "file": "03-maryland.webp",
-  "title": "Maryland at Night in Ikeja, Lagos State-Nigeria",
-  "creator": "Omoeko Media",
-  "license": "CC BY-SA",
-  "source": "https://commons.wikimedia.org/w/index.php?curid=80013700"
- },
- {
-  "file": "04-island.webp",
+  "file": "lagos.webp",
   "title": "The Third Mainland Bridge Lagos",
   "creator": "s.aderogba",
   "license": "CC BY-SA",
   "source": "https://commons.wikimedia.org/w/index.php?curid=82493768"
- },
- {
-  "file": "05-sunrise.webp",
-  "title": "moments for reflection",
-  "creator": "dotun55",
-  "license": "CC BY-SA",
-  "source": "https://www.flickr.com/photos/72767520@N08/32118641672"
  }
 ]

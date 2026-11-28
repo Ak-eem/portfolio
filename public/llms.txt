@@ -15,7 +15,7 @@ The live site is the source of truth: https://portfolio-sepia-three-81.vercel.ap
 
 - Current: an electric ride-hailing concept with a working booking prototype that survives bad networks and app restarts. /lab/current/index.html
 - Mira, the film: a scroll-driven launch film in six scenes. /lab/mira-film/index.html
-- Lagos After Dark: a generative night archive of Lagos in five plates. /lab/after-dark/index.html
+- Lagos After Dark: one photograph of Third Mainland Bridge with a whole night (traffic, rain, a power cut, sunrise) passing over it in code. /lab/after-dark/index.html
 
 ## About this index
 

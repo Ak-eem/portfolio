@@ -35,7 +35,7 @@ These live in their own folders on the Desktop and are copied into the portfolio
 |---|---|---|
 | `current-ev` | `/lab/current/index.html` | **Current**, an electric ride-hailing concept with a working booking prototype |
 | `mira-film` | `/lab/mira-film/index.html` | **Mira, the film**, a scroll-driven launch film |
-| `lagos-after-dark` | `/lab/after-dark/index.html` | **Lagos After Dark**, an interactive photo essay of Lagos at night |
+| `lagos-after-dark` | `/lab/after-dark/index.html` | **Lagos After Dark**, one photograph of Third Mainland Bridge with a whole night passing over it in code |
 | `vanta-os` | `/work/vanta-os/index.html` | **Vanta OS**, the interface preview for Vanta |
 | `mb-luxe-collection` | `/work/mb-luxe/index.html` | **MB Luxé** redesign, copied in **demo mode** (built-in catalogue, no live database) |
 
