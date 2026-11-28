@@ -231,6 +231,21 @@ em { font-style: italic; color: var(--signal); }
 .reg-br { bottom: 10px; right: 8px; }
 
 
+.readout {
+  position: absolute; top: -100vh; left: 0; width: 1px; height: 200vh;
+  background: rgba(236, 231, 218, 0.09); pointer-events: none;
+  opacity: 0; transition: opacity 0.3s;
+}
+.readout::before {
+  content: ''; position: absolute; top: 100vh; left: -100vw; width: 200vw; height: 1px;
+  background: rgba(236, 231, 218, 0.09);
+}
+.readout::after {
+  content: 'X ' attr(data-x) '   Y ' attr(data-y); white-space: pre;
+  position: absolute; top: calc(100vh + 10px); left: 10px; color: var(--signal);
+}
+.hero.is-pointing .readout { opacity: 1; }
+
 .hero-top { position: relative; display: flex; justify-content: space-between; gap: 16px; color: var(--dim); }
 .hero-top span:first-child { color: var(--chalk-2); }
 .hero-name { position: relative; align-self: center; }

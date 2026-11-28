@@ -1,13 +1,14 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap, useGSAP, handleAnchor } from '../lib/scroll';
 import { site, lastSheet } from '../data/site';
 
 /**
  * Sheet 00, the cover. The name arrives as an outline, then fills in like ink;
- * a plotter line sweeps the grid once.
+ * a plotter line sweeps the grid once. On a mouse, a coordinate readout follows the pointer.
  */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const readout = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -32,6 +33,37 @@ export default function Hero() {
     return () => mm.revert();
   }, { scope: root });
 
+  // Pointer readout: transform-only, batched to animation frames, fine pointers only.
+  useEffect(() => {
+    const el = root.current!;
+    const r = readout.current!;
+    if (!matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const paint = () => {
+      frame = 0;
+      r.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      r.dataset.x = String(Math.round(x)).padStart(4, '0');
+      r.dataset.y = String(Math.round(y)).padStart(4, '0');
+    };
+    const move = (e: PointerEvent) => {
+      const b = el.getBoundingClientRect();
+      x = e.clientX - b.left;
+      y = e.clientY - b.top;
+      el.classList.add('is-pointing');
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const leave = () => el.classList.remove('is-pointing');
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerleave', leave);
+    return () => {
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', leave);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <section className="hero sheet" id="top" ref={root} tabIndex={-1} aria-labelledby="hero-title">
       <div className="hero-grid" aria-hidden="true" />
@@ -40,6 +72,7 @@ export default function Hero() {
       <span className="reg reg-tr" aria-hidden="true" />
       <span className="reg reg-bl" aria-hidden="true" />
       <span className="reg reg-br" aria-hidden="true" />
+      <div className="readout mono" ref={readout} aria-hidden="true" />
 
       <div className="hero-top mono hero-fade">
         <span>DWG. AG-00 — Cover sheet</span>

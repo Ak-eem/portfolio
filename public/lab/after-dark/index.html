@@ -4,37 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05060a">
-  <title>Lagos After Dark: one photograph, one night</title>
-  <meta name="description" content="One photograph of Third Mainland Bridge, and a whole Lagos night passing over it in code: traffic, rain, a power cut and sunrise. By Akeem Ganikale.">
+  <title>Lagos After Dark: a night archive in five plates</title>
+  <meta name="description" content="Five photographs of Lagos at night, brought to life in code: ripples, rush hour, rain, a power cut and sunrise. By Akeem Ganikale.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060a'/%3E%3Cpath d='M4 26V14h4v12zm6 0V8h5v18zm7 0V12h4v14zm6 0V17h5v9z' fill='%23ffb347'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="photos/lagos.webp">
+  <link rel="preload" as="image" href="photos/01-lagoon.webp">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="track" id="track">
     <div class="stage" id="stage">
+      <div class="photos" id="photos" aria-hidden="true">
+        <img src="photos/01-lagoon.webp" alt="" class="is-on" decoding="async">
+        <img src="photos/02-bridge.webp" alt="" decoding="async" loading="lazy">
+        <img src="photos/03-maryland.webp" alt="" decoding="async" loading="lazy">
+        <img src="photos/04-island.webp" alt="" decoding="async" loading="lazy">
+        <img src="photos/05-sunrise.webp" alt="" decoding="async" loading="lazy">
+      </div>
       <canvas id="c" aria-hidden="true"></canvas>
       <div class="vignette" aria-hidden="true"></div>
 
       <div class="hud mono" aria-hidden="true">
         <span>Lagos / After Dark</span>
         <span class="hud-mid"><b id="plateNo">01</b> / 05</span>
-        <span id="coords">6.5003° N 3.4006° E</span>
+        <span id="coords">6.4474° N 3.3903° E</span>
       </div>
 
       <div class="intro" id="intro">
-        <p class="mono">One photograph · one night</p>
+        <p class="mono">A night archive in five plates</p>
         <h1>Lagos,<br><em>after dark.</em></h1>
         <p class="mono intro-hint">Scroll to develop · touch to disturb</p>
       </div>
 
       <div class="caption" id="caption" aria-live="polite">
         <p class="mono cap-k" id="capK">Plate 01 · 02:14</p>
-        <h2 id="capT">Third Mainland, after midnight</h2>
-        <p id="capL">Eleven kilometres of light over the lagoon. The city is asleep, mostly.</p>
+        <h2 id="capT">The lagoon, Lekki side</h2>
+        <p id="capL">The link bridge stays lit for no one. The water copies it, badly.</p>
         <p class="mono cap-credit" id="capC"></p>
       </div>
       <p class="touch mono" id="touch" aria-hidden="true">Tap the water</p>
@@ -44,8 +51,8 @@
 
   <footer class="outro">
     <p class="mono">End of archive</p>
-    <h2>One photograph. <em>One night.</em></h2>
-    <p class="outro-copy">A single real photograph of Third Mainland Bridge, and a whole night passing over it in code: traffic that thickens when you hold, rain off the lagoon, a power cut you can trigger yourself, and a sunrise you scroll into being.</p>
+    <h2>Five plates. <em>Real Lagos.</em></h2>
+    <p class="outro-copy">Five photographs of the city at night, brought to life in code: water that answers your touch, rush hour on demand, rain on Ikorodu Road, a power cut you can trigger yourself, and a sunrise you scroll into being.</p>
     <ul class="credits mono" id="credits"></ul>
     <p class="mono outro-by">Made by Akeem Ganikale · <a href="/">Back to the portfolio</a></p>
   </footer>

@@ -36,7 +36,7 @@ export const lab: LabPiece[] = [
     no: 'L-03',
     title: 'Lagos After Dark',
     kind: 'Interactive photo essay',
-    line: 'One real photograph of Third Mainland Bridge, and a whole Lagos night passing over it in code: rush hour on demand, rain off the lagoon, a power cut you can trigger, then sunrise.',
+    line: 'Five real photographs of Lagos at night, brought to life in code: water that ripples at your touch, rush hour on demand, rain on Ikorodu Road and a power cut you can trigger.',
     tags: ['Creative coding', 'Canvas', 'Photography'],
     poster: '/lab/posters/after-dark.webp',
   },

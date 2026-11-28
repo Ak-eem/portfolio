@@ -79,6 +79,3 @@ canvas { z-index: 1; }
 .credits a { color: #1b1712; }
 @media (prefers-reduced-motion: reduce) { .photos img { transition: none; } }
 .caption p.cap-credit { font-size: 10px; color: rgba(239, 230, 214, 0.5); max-width: none; }
-/* Single-photo edition: words live in the empty sky, so the bridge stays clear. */
-.caption { top: 64px; bottom: auto; }
-@media (max-width: 640px) { .caption { top: 84px; } }
