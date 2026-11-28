@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>Current · Electric rides, Lagos (concept)</title>
+  <meta name="description" content="Current is a concept for electric ride-hailing in Lagos: a product site and a working booking prototype that survives bad networks. Designed and built by Akeem Ganikale.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M18 4 8 18h7l-2 10 10-14h-7z' fill='%23ffd60a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#top" aria-label="Current, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 5 14h6l-2 8 9-12h-6z"/></svg>
+      Current
+    </a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#app">Try the app</a>
+      <a href="#city">Why electric</a>
+      <a href="#built">Built for Lagos</a>
+    </nav>
+    <span class="tag">Concept</span>
+  </header>
+
+  <main>
+    <!-- 01 HERO -->
+    <section class="hero" id="top">
+      <svg class="hero-roads" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="road" d="M-40 620 C 240 560 420 700 720 640 S 1180 520 1500 600"/>
+        <path class="road" d="M-40 760 C 300 700 560 820 860 760 S 1260 700 1500 740"/>
+        <path class="road" d="M200 -20 C 260 240 160 420 380 620 S 520 900 560 940"/>
+        <path class="road" d="M1180 -20 C 1100 220 1260 420 1080 620 S 980 860 1000 940"/>
+        <path class="road thin" d="M-40 420 C 380 380 760 470 1100 400 S 1380 360 1500 380"/>
+        <path class="streak s1" d="M-40 620 C 240 560 420 700 720 640 S 1180 520 1500 600"/>
+        <path class="streak s2" d="M-40 760 C 300 700 560 820 860 760 S 1260 700 1500 740"/>
+        <path class="streak s3" d="M200 -20 C 260 240 160 420 380 620 S 520 900 560 940"/>
+        <path class="streak s4" d="M1180 -20 C 1100 220 1260 420 1080 620 S 980 860 1000 940"/>
+        <path class="streak s5" d="M-40 420 C 380 380 760 470 1100 400 S 1380 360 1500 380"/>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="live"></span>Lagos · Mainland &amp; Island</p>
+        <h1 class="wordmark" aria-label="Current">
+          <span class="wm-base" aria-hidden="true">CURRENT</span>
+          <span class="wm-charge" aria-hidden="true">CURRENT</span>
+        </h1>
+        <p class="hero-line">Lagos, on electric.</p>
+        <p class="hero-sub">Quiet rides. Fixed fares shown before you book. Every car charged before it reaches you.</p>
+        <div class="hero-cta">
+          <a class="btn volt" href="#app">Try the app <span aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="#city">Why electric</a>
+        </div>
+      </div>
+      <div class="hero-meter" aria-hidden="true">
+        <span>Charging the city</span>
+        <span class="meter"><i></i></span>
+        <span class="meter-val">0%</span>
+      </div>
+    </section>
+
+    <!-- 02 THE APP -->
+    <section class="app-sec" id="app" aria-labelledby="app-title">
+      <div class="sec-head">
+        <p class="kicker">01 · The app</p>
+        <h2 id="app-title">Book a ride. Then try to break it.</h2>
+        <p class="sec-sub">A working prototype. Pick a destination and ride it through. Then drop the network or refresh mid-trip: the ride keeps going, and the log shows exactly why.</p>
+      </div>
+
+      <div class="app-stage">
+        <div class="phone-wrap">
+          <div class="phone" id="phone">
+            <div class="notch" aria-hidden="true"></div>
+            <div class="status-bar" aria-hidden="true"><span id="clock">9:41</span><span class="sb-right"><i class="sig" id="sig"></i>5G <b class="batt"></b></span></div>
+
+            <div class="net-banner" id="netBanner" role="status" aria-live="polite"></div>
+
+            <svg class="map" id="map" viewBox="0 0 360 740" aria-label="Map of Lagos showing your route" role="img">
+              <rect width="360" height="740" fill="#ebe7dc"/>
+              <path class="lagoon" d="M140 170 C 200 150 260 190 300 180 S 380 160 380 200 V 330 C 330 320 300 300 260 312 S 190 330 150 318 C 170 280 140 250 170 230 S 130 200 140 170Z"/>
+              <path class="sea" d="M-20 432 C 100 412 220 442 380 422 V 760 H -20Z"/>
+              <g class="streets">
+                <path d="M20 100 H 200 M40 40 V 300 M100 40 V 330 M20 160 H 150 M20 240 H 120 M160 40 V 160 M240 40 V 150 M170 110 L 340 140 M180 370 H 360 M230 340 V 420 M300 350 V 420 M170 400 L 360 390 M60 300 H 130"/>
+              </g>
+              <path class="bridge" d="M100 200 C 140 240 170 280 190 320 S 215 360 225 370"/>
+              <text class="map-label" x="50" y="56">IKEJA</text>
+              <text class="map-label" x="56" y="190">YABA</text>
+              <text class="map-label" x="258" y="334">IKOYI</text>
+              <text class="map-label" x="190" y="414">V.I.</text>
+              <text class="map-label" x="306" y="388">LEKKI</text>
+              <text class="map-label water" x="196" y="252">LAGOS LAGOON</text>
+              <path class="route-bg" id="routeBg" d=""/>
+              <path class="route" id="route" d=""/>
+              <path class="approach" id="approach" d=""/>
+              <g id="destPin" class="pin dest" transform="translate(-50 -50)"><circle r="9"/><circle r="3.5" class="pin-core"/></g>
+              <g id="pickPin" class="pin pick" transform="translate(100 200)"><circle r="12" class="halo"/><circle r="7"/><circle r="2.5" class="pin-core"/></g>
+              <g id="car" class="car" transform="translate(-50 -50)">
+                <g class="car-body"><rect x="-7" y="-12" width="14" height="24" rx="5"/><rect x="-5" y="-6" width="10" height="7" rx="2" class="glass"/></g>
+              </g>
+              <g id="ghost" class="car car-ghost" transform="translate(-50 -50)"><rect x="-7" y="-12" width="14" height="24" rx="5"/></g>
+            </svg>
+
+            <div class="sheet" id="sheet" aria-live="polite"></div>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+            <div class="home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <aside class="lab" aria-label="Reliability lab">
+          <div class="lab-card">
+            <p class="lab-title">Network</p>
+            <div class="seg" role="radiogroup" aria-label="Simulated network">
+              <button type="button" role="radio" aria-checked="true" data-net="good">Good</button>
+              <button type="button" role="radio" aria-checked="false" data-net="bad">Patchy 3G</button>
+              <button type="button" role="radio" aria-checked="false" data-net="off">Offline</button>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn small" id="killBtn">Kill &amp; reopen app</button>
+              <button type="button" class="btn small ghost-dark" id="resetBtn">Reset demo</button>
+            </div>
+          </div>
+          <div class="lab-card log-card">
+            <p class="lab-title">Event log <span class="muted">· what the app is doing</span></p>
+            <ol class="log" id="log" aria-live="polite"></ol>
+          </div>
+          <details class="lab-card notes">
+            <summary>How it stays up</summary>
+            <ul>
+              <li><b>One state machine.</b> idle → choosing → matching → arriving → on trip → arrived. Nothing else can happen, so nothing undefined can.</li>
+              <li><b>The server clock is the truth.</b> Progress comes from timestamps, not timers on the phone, so a refresh or a dead battery can’t lose a trip.</li>
+              <li><b>Offline is a state, not an error.</b> You see the last known position and an honest “reconnecting” banner, never a frozen spinner.</li>
+              <li><b>Back online, it catches up smoothly.</b> Buffered updates replay and the car glides to where it really is.</li>
+              <li><b>Patchy networks get interpolation.</b> Updates arrive in bursts; the car still moves smoothly between them.</li>
+            </ul>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 03 WHY ELECTRIC (sticky scene) -->
+    <section class="city" id="city" aria-label="Why electric">
+      <div class="city-sticky">
+        <p class="kicker">02 · Why electric</p>
+        <div class="city-lines">
+          <p class="city-line is-on">No engine noise.</p>
+          <p class="city-line">No fuel queues.</p>
+          <p class="city-line">No surprise fares.</p>
+          <p class="city-line">Just the city, <em>moving.</em></p>
+        </div>
+        <div class="city-car" aria-hidden="true">
+          <svg viewBox="0 0 420 120">
+            <path class="body" d="M20 86 C 22 70 40 64 70 60 L 130 40 C 160 28 230 26 270 36 L 330 58 C 370 62 398 70 400 86 Z"/>
+            <path class="glass" d="M140 46 L 176 36 C 200 32 236 32 258 40 L 284 56 L 150 58 Z"/>
+            <path class="line" d="M30 78 H 390"/>
+            <circle class="wheel" cx="105" cy="88" r="22"/><circle class="hub" cx="105" cy="88" r="9"/>
+            <circle class="wheel" cx="320" cy="88" r="22"/><circle class="hub" cx="320" cy="88" r="9"/>
+            <path class="beam" d="M400 80 L 560 50 L 560 110 Z"/>
+          </svg>
+        </div>
+        <div class="city-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 04 BUILT FOR LAGOS -->
+    <section class="built" id="built" aria-labelledby="built-title">
+      <div class="sec-head">
+        <p class="kicker">03 · Built for Lagos</p>
+        <h2 id="built-title">Designed for the city as it is.</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-no">A</span>
+          <h3>Fare first</h3>
+          <p>You see the full price before you book, and that’s what you pay. Traffic on Third Mainland is our problem, not yours.</p>
+        </article>
+        <article class="card">
+          <span class="card-no">B</span>
+          <h3>Charged before pickup</h3>
+          <p>A car under 40% is never sent to you. Range is checked against your trip before a driver is matched.</p>
+        </article>
+        <article class="card">
+          <span class="card-no">C</span>
+          <h3>Works on bad signal</h3>
+          <p>Light on data, resilient offline, and honest about connection, so a dead zone on the bridge never cancels your ride.</p>
+        </article>
+        <article class="card">
+          <span class="card-no">D</span>
+          <h3>Share the trip</h3>
+          <p>One tap sends a live link to someone you trust: car, plate, driver and where you are right now.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-big">CURRENT</p>
+    <div class="foot-row">
+      <p>A concept by <a href="/">Akeem Ganikale</a>. Current is not a real service; the names, fares and plates are illustrative.</p>
+      <a class="btn ghost" href="/">Back to the portfolio</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

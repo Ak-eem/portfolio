@@ -1,0 +1,22 @@
+# Akeem Ganikale: Portfolio
+
+> Akeem Ganikale is a Lagos-based engineer, founder and lead engineer of Mira (https://miraapp.com.ng), an AI customer-service platform. He designs and builds AI products, real-time systems and the interfaces on top.
+
+The live site is the source of truth: https://portfolio-sepia-three-81.vercel.app/
+
+## Case studies
+
+- Mira: AI customer service for any business. Grounded answers from each business's own catalogue, stock and policies; WhatsApp Cloud API and web widget; orders in chat; Supabase Postgres with row-level security; Groq/Gemini failover. https://miraapp.com.ng
+- Vanta: a personal AI operating system in development, with a voice interface, watchers, a task runner and a hardened command guard. Interface preview: /work/vanta-os/index.html
+- Sentinel: a rule-based, risk-controlled BTC trading system with an honest ML evaluation (nine experiments, AUC ≈ 0.5, model kept off).
+- MB Luxé: a storefront for a Lagos fashion label with WhatsApp checkout and an owner-editable catalogue. Redesign demo: /work/mb-luxe/index.html
+
+## Lab (self-initiated concepts)
+
+- Current: an electric ride-hailing concept with a working booking prototype that survives bad networks and app restarts. /lab/current/index.html
+- Mira, the film: a scroll-driven launch film in six scenes. /lab/mira-film/index.html
+- Lagos After Dark: a generative night archive of Lagos in five plates. /lab/after-dark/index.html
+
+## About this index
+
+This file is an optional, unofficial Markdown index for tools that read `llms.txt`. It does not replace the live portfolio.

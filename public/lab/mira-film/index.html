@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a120e">
+  <title>Mira: a launch film in six scenes</title>
+  <meta name="description" content="A scroll-driven launch film for Mira, the AI customer-service platform. One customer question at 11:47 PM, from unanswered to answered in seconds. By Akeem Ganikale, founder of Mira.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a120e'/%3E%3Crect x='8' y='11' width='4' height='10' rx='2' fill='%23f5f0e1'/%3E%3Crect x='14' y='7' width='4' height='18' rx='2' fill='%23f5f0e1'/%3E%3Ccircle cx='23' cy='16' r='3' fill='%23f2c14e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="0">
+  <a class="skip" href="#credits">Skip the film</a>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud-l"><span class="rec"></span>MIRA · <span id="sceneNo">SCENE 01</span> / 06</div>
+    <div class="hud-r" id="timecode">00:00:00:00</div>
+  </div>
+  <div class="bars" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="film" id="film">
+    <div class="stage" id="stage">
+
+      <!-- Scene 1: 11:47 PM -->
+      <section class="scene s1" data-scene="1" aria-label="Scene one">
+        <p class="slate">11:47 PM · Surulere</p>
+        <div class="phone">
+          <div class="ph-top"><span class="ph-avatar">D</span><span><b>Dressence</b><small>last seen 6:02 PM</small></span></div>
+          <div class="ph-body">
+            <p class="bubble out q">Good evening, do you have the Ankara wrap dress in size 14? I need it for a wedding on Saturday 🙏</p>
+            <p class="ph-meta">11:47 PM ✓</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 2: The wait -->
+      <section class="scene s2" data-scene="2" aria-label="Scene two">
+        <div class="clock" aria-hidden="true"><span id="clockFace">11:47</span><small>PM</small></div>
+        <div class="phone">
+          <div class="ph-top"><span class="ph-avatar">D</span><span><b>Dressence</b><small>last seen 6:02 PM</small></span></div>
+          <div class="ph-body">
+            <p class="bubble out">Good evening, do you have the Ankara wrap dress in size 14? I need it for a wedding on Saturday 🙏</p>
+            <p class="ph-meta">11:47 PM ✓</p>
+            <p class="bubble out later">Hello? 😕</p>
+            <p class="ph-meta later">12:58 AM ✓</p>
+            <p class="bubble out gone">Never mind, found one elsewhere.</p>
+            <p class="ph-meta gone">2:14 AM ✓</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Enter Mira -->
+      <section class="scene s3" data-scene="3" aria-label="Scene three">
+        <div class="title-card">
+          <svg class="mira-mark" viewBox="0 0 60 40" aria-hidden="true"><rect x="2" y="10" width="9" height="22" rx="4.5"/><rect x="16" y="2" width="9" height="36" rx="4.5"/><circle cx="40" cy="21" r="7"/></svg>
+          <h1 class="mira-word">Mira</h1>
+          <p class="mira-tag">customer service that never sleeps</p>
+        </div>
+      </section>
+
+      <!-- Scene 4: It reads the shelf -->
+      <section class="scene s4" data-scene="4" aria-label="Scene four">
+        <div class="shelf">
+          <article class="product p1"><div class="ph-img a"></div><b>Ankara Wrap Dress</b><span>₦27,500</span><em>6 left · sizes 8–16</em></article>
+          <article class="product p2"><div class="ph-img b"></div><b>Indigo Kaftan</b><span>₦38,000</span><em>14 left</em></article>
+          <article class="product p3"><div class="ph-img c"></div><b>Aso-Oke Clutch</b><span>₦18,000</span><em>Sold out</em></article>
+          <div class="scan" aria-hidden="true"></div>
+        </div>
+        <ul class="facts">
+          <li>prices</li><li>sizes</li><li>stock</li><li>delivery fees</li><li>opening hours</li><li>return policy</li>
+        </ul>
+      </section>
+
+      <!-- Scene 5: 11:47 PM, again -->
+      <section class="scene s5" data-scene="5" aria-label="Scene five">
+        <p class="slate">11:47 PM · again</p>
+        <div class="phone">
+          <div class="ph-top"><span class="ph-avatar mira"><svg viewBox="0 0 60 40" width="20" aria-hidden="true"><rect x="2" y="10" width="9" height="22" rx="4.5" fill="#f5f0e1"/><rect x="16" y="2" width="9" height="36" rx="4.5" fill="#f5f0e1"/><circle cx="40" cy="21" r="7" fill="#f2c14e"/></svg></span><span><b>Dressence</b><small class="online">Mira · online, replies instantly</small></span></div>
+          <div class="ph-body" id="chat5">
+            <p class="bubble out">Good evening, do you have the Ankara wrap dress in size 14? I need it for a wedding on Saturday 🙏</p>
+            <p class="bubble in typing" data-step="1"><i></i><i></i><i></i></p>
+            <p class="bubble in" data-step="2">Good evening! Yes, the Ankara Wrap Dress is in stock in size 14. There are 6 left at ₦27,500, and Lagos delivery takes 1–2 days, so you’re fine for Saturday. Want me to place an order?</p>
+            <p class="bubble out" data-step="3">Yes please!! 😍</p>
+            <p class="bubble in" data-step="4">Done ✨ Order <b>MRA-2041</b> is placed. The team will confirm first thing in the morning, and you can ask me “where’s my order?” any time.</p>
+          </div>
+          <p class="stopwatch" id="stopwatch">replied in <b>0.0s</b></p>
+        </div>
+      </section>
+
+      <!-- Scene 6: End card -->
+      <section class="scene s6" data-scene="6" aria-label="Scene six">
+        <div class="end">
+          <p class="end-kicker">Mira</p>
+          <h2 class="end-line">Every customer question, answered with <em>confidence.</em></h2>
+          <ul class="end-points">
+            <li>Answers only from the business’s own data, and hands off when it doesn’t know</li>
+            <li>On WhatsApp and the website, day and night</li>
+            <li>Orders taken in chat, confirmed by the team</li>
+          </ul>
+          <div class="end-cta">
+            <a class="btn" href="https://miraapp.com.ng" target="_blank" rel="noopener">Visit miraapp.com.ng ↗</a>
+            <a class="btn line" href="https://mira-eight-tau.vercel.app/" target="_blank" rel="noopener">Try the live demo ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtitles -->
+      <p class="subtitle" id="subtitle" aria-live="polite"></p>
+      <div class="scroll-hint" id="hint" aria-hidden="true"><span>Scroll to play</span><i></i></div>
+    </div>
+  </main>
+
+  <footer class="credits" id="credits">
+    <div class="credits-roll">
+      <p class="cr-k">A film concept for</p>
+      <p class="cr-v">Mira</p>
+      <p class="cr-k">Written, designed &amp; built by</p>
+      <p class="cr-v">Akeem Ganikale<br><small>Founder &amp; Lead Engineer</small></p>
+      <p class="cr-k">Featuring</p>
+      <p class="cr-v">Dressence<br><small>a Mira demo store</small></p>
+      <p class="cr-k">Made with</p>
+      <p class="cr-v small">HTML, CSS and a little JavaScript. No video files, no libraries.</p>
+      <p class="cr-back"><a href="/">← Back to the portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="film.js"></script>
+</body>
+</html>

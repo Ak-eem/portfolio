@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1ea">
+  <title>MB Luxé Collection · Shoes & Bags, Lagos</title>
+  <meta name="description" content="Premium shoes and bags for the discerning woman. Lagos dispatch, nationwide waybill to all 36 states, and ordering on WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1712'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='15' fill='%23d8b98a'%3EMB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/hero.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  </head>
+<body>
+  <script src="https://miraapp.com.ng/embed.js" data-business="mira-test" data-title="Ask MB Luxé" data-primary-color="#1f1712" defer></script>
+
+  <a class="skip" href="#shop">Skip to the shop</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Announcement -->
+  <div class="announce">
+    <div class="announce-track">
+      <span>Lagos dispatch delivery</span><i>✦</i><span>Nationwide waybill to all 36 states</span><i>✦</i><span>Order in one tap on WhatsApp</span><i>✦</i><span>Quality guaranteed</span><i>✦</i>
+      <span aria-hidden="true">Lagos dispatch delivery</span><i>✦</i><span aria-hidden="true">Nationwide waybill to all 36 states</span><i>✦</i><span aria-hidden="true">Order in one tap on WhatsApp</span><i>✦</i><span aria-hidden="true">Quality guaranteed</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="head" id="head">
+    <nav class="head-nav" aria-label="Shop sections">
+      <a href="#shop">Shop</a>
+      <a href="#shop" data-jump="shoes">Shoes</a>
+      <a href="#shop" data-jump="bags">Bags</a>
+      <a href="#delivery">Delivery</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="MB Luxé Collection, home">MB <em>Luxé</em></a>
+    <div class="head-end">
+      <button class="icon-btn lock" id="adminModeBtn" type="button" onclick="toggleAdminMode()" aria-label="Store admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+      <a class="head-wa" href="https://wa.me/2349036981399?text=Hello%20MB%20Lux%C3%A9%20Collection!%20I%20want%20to%20place%20an%20order" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <button class="icon-btn cart-btn" id="cartBubble" type="button" onclick="openCart()" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-bar" id="adminToolbar">
+    <span>Admin mode</span>
+    <button type="button" onclick="openAddModal('product')">Add product</button>
+    <button type="button" onclick="openAddModal('slide')">Add to this week’s edit</button>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">New season · Lagos, Nigeria</p>
+        <h1>Shoes &amp; bags for the <em>discerning</em> woman.</h1>
+        <p class="hero-sub">Heels, sneakers and statement bags, chosen piece by piece, delivered across Lagos and shipped to every state.</p>
+        <div class="hero-cta">
+          <a class="btn dark" href="#shop">Shop the collection</a>
+          <a class="btn line" href="https://wa.me/2349036981399?text=Hello%20MB%20Lux%C3%A9%20Collection!" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>36</dt><dd>states we ship to</dd></div>
+          <div><dt>1 tap</dt><dd>to order on WhatsApp</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-media">
+        <img src="images/hero.webp" alt="A woman in a printed dress holding a coral tote bag" width="960" height="1410" fetchpriority="high">
+        <figcaption class="hero-tag" id="heroTag"></figcaption>
+      </figure>
+    </section>
+
+    <!-- This week's edit (hot items) -->
+    <section class="edit" id="slideshowSection" aria-labelledby="edit-title">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Hot right now</p>
+          <h2 id="edit-title">This week’s <em>edit</em></h2>
+        </div>
+        <div class="edit-nav">
+          <span class="edit-count" id="slideCounter">1 / 4</span>
+          <button class="round" type="button" onclick="goTo(current - 1)" aria-label="Previous">‹</button>
+          <button class="round" type="button" onclick="goTo(current + 1)" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="edit-track" id="slidesTrack"></div>
+      <div class="edit-dots" id="slideDots"></div>
+    </section>
+
+    <!-- Categories -->
+    <section class="cats" id="categories" aria-label="Shop by category">
+      <button class="cat" type="button" onclick="jumpTo('shoes')">
+        <img src="images/cat-shoes.webp" alt="" loading="lazy" width="960" height="640">
+        <span class="cat-label"><b>Shoes</b><small>Heels · Sneakers · Sandals · Boots</small></span>
+      </button>
+      <button class="cat" type="button" onclick="jumpTo('bags')">
+        <img src="images/cat-bags.webp" alt="" loading="lazy" width="960" height="640">
+        <span class="cat-label"><b>Bags</b><small>Totes · Clutches · Crossbody · Backpacks</small></span>
+      </button>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">The full collection</p>
+          <h2 id="shop-title">Shop <em>everything</em></h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter products">
+          <button class="filter-btn active" role="tab" data-cat="all" onclick="filterProducts('all', this)">All</button>
+          <button class="filter-btn" role="tab" data-cat="shoes" onclick="filterProducts('shoes', this)">Shoes</button>
+          <button class="filter-btn" role="tab" data-cat="bags" onclick="filterProducts('bags', this)">Bags</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- Editorial -->
+    <section class="story">
+      <img src="images/editorial.webp" alt="A woman in heels carrying a clutch down concrete steps" loading="lazy" width="960" height="617">
+      <div class="story-copy">
+        <p class="eyebrow light">The MB Luxé promise</p>
+        <p class="story-quote">“Style that speaks for you, before you say a word.”</p>
+        <p class="story-sub">Every order is confirmed with you on WhatsApp before it ships, so you know exactly what’s coming and when.</p>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+    <section class="delivery" id="delivery" aria-labelledby="delivery-title">
+      <h2 id="delivery-title" class="sr-only">Delivery</h2>
+      <div class="d-item">
+        <span class="d-no">01</span>
+        <h3>Within Lagos</h3>
+        <p>Dispatch delivery to your door, fast and safe.</p>
+      </div>
+      <div class="d-item">
+        <span class="d-no">02</span>
+        <h3>Outside Lagos</h3>
+        <p>Nationwide waybill to all 36 states across Nigeria.</p>
+      </div>
+      <div class="d-item">
+        <span class="d-no">03</span>
+        <h3>Order on WhatsApp</h3>
+        <p><a href="https://wa.me/2349036981399" target="_blank" rel="noopener">+234 903 698 1399</a>. Your cart arrives as a ready-made message.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div>
+        <p class="logo foot-logo">MB <em>Luxé</em> Collection</p>
+        <p class="foot-tag">Premium shoes &amp; bags for the modern Nigerian woman. Style that speaks for you.</p>
+      </div>
+      <div>
+        <p class="foot-title">Shop</p>
+        <ul><li><a href="#shop" data-jump="shoes">Shoes</a></li><li><a href="#shop" data-jump="bags">Bags</a></li><li><a href="#delivery">Delivery</a></li></ul>
+      </div>
+      <div>
+        <p class="foot-title">Talk to us</p>
+        <ul>
+          <li><a href="https://wa.me/2349036981399" target="_blank" rel="noopener">WhatsApp · +234 903 698 1399</a></li>
+          <li><a href="https://www.tiktok.com/@mbluxecollection" target="_blank" rel="noopener">TikTok · @mbluxecollection</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-title">Find us</p>
+        <a class="map" href="https://www.google.com/maps/search/60+Iyalode+Street+off+Boundary+Ajegunle+Lagos" target="_blank" rel="noopener">60 Iyalode Street, off Boundary,<br>Ajegunle, Lagos <span>Open in Maps →</span></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> MB Luxé Collection</span>
+      <span>Designed in Lagos</span>
+    </div>
+  </footer>
+
+  <!-- Cart -->
+  <div class="scrim" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Your cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your <em>cart</em></h2>
+      <button class="icon-btn" type="button" onclick="closeCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty"><p>Your cart is empty.</p><button class="btn line" type="button" onclick="closeCart(); jumpTo('all')">Start shopping</button></div>
+      <div id="cartItems"></div>
+    </div>
+    <div class="drawer-foot">
+      <div class="total"><span>Total</span><b id="cartTotal">₦0</b></div>
+      <a class="btn wa disabled" id="cartWaBtn" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <p class="drawer-note">Your full order opens in WhatsApp, ready to send. We’ll confirm availability and delivery.</p>
+    </div>
+  </aside>
+
+  <!-- Admin: password -->
+  <div class="scrim" id="pwOverlay" onclick="closePwModal()"></div>
+  <div class="modal small" id="pwModal" role="dialog" aria-modal="true" aria-label="Admin access">
+    <h2>Admin access</h2>
+    <input type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter') checkPassword()">
+    <p class="pw-error" id="pwError">Wrong password. Try again.</p>
+    <div class="modal-actions"><button class="btn dark" type="button" onclick="checkPassword()">Unlock</button><button class="btn line" type="button" onclick="closePwModal()">Cancel</button></div>
+  </div>
+
+  <!-- Admin: edit product -->
+  <div class="scrim" id="editOverlay" onclick="closeEditModal()"></div>
+  <div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-head"><h2 id="editModalTitle">Edit product</h2><button class="icon-btn" type="button" onclick="closeEditModal()" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editingId">
+      <label>Product name<input type="text" id="eqName"></label>
+      <div class="two"><label>Price (₦)<input type="number" id="eqPrice"></label><label>Old price (₦)<input type="number" id="eqOldPrice" placeholder="Optional"></label></div>
+      <label>Photo link<input type="text" id="eqImage" placeholder="https://… (.jpg, .png or .webp)" oninput="eqPreview(convertDriveUrl(this.value))"></label>
+      <img id="eqImgPreview" class="img-preview" alt="">
+      <p class="hint">Upload to <a href="https://imgur.com/upload" target="_blank" rel="noopener">imgur.com/upload</a>, open the image in a new tab, and paste its link here.</p>
+      <label>Description (shown in this week’s edit)<textarea id="eqDesc"></textarea></label>
+      <label>Colours (comma separated)<input type="text" id="eqColors" placeholder="Black, Brown, Nude"></label>
+      <button class="link-btn" type="button" onclick="setAllColors('eq')">Use all colours</button>
+      <label>Badge
+        <select id="eqBadge" onchange="toggleCustomBadge('eq')"><option value="none">None</option><option value="new">New</option><option value="hot">Hot</option><option value="sale">Sale</option><option value="custom">Custom…</option></select>
+      </label>
+      <input type="text" id="eqBadgeCustom" class="custom-badge" placeholder="e.g. Limited">
+      <div class="modal-actions"><button class="btn dark" type="button" onclick="saveEdit()">Save changes</button><button class="btn line" type="button" onclick="closeEditModal()">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- Admin: add product -->
+  <div class="scrim" id="addOverlay" onclick="closeAddModal()"></div>
+  <div class="modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-head"><h2 id="addModalTitle">Add product</h2><button class="icon-btn" type="button" onclick="closeAddModal()" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <label>Product name<input type="text" id="aqName"></label>
+      <div class="two">
+        <label>Category<select id="aqCategory"><option value="shoes">Shoes</option><option value="bags">Bags</option></select></label>
+        <label>Emoji (fallback)<input type="text" id="aqEmoji" placeholder="👠"></label>
+      </div>
+      <div class="two"><label>Price (₦)<input type="number" id="aqPrice"></label><label>Old price (₦)<input type="number" id="aqOldPrice" placeholder="Optional"></label></div>
+      <label>Photo link<input type="text" id="aqImage" placeholder="https://… (.jpg, .png or .webp)" oninput="aqPreview(convertDriveUrl(this.value))"></label>
+      <img id="aqImgPreview" class="img-preview" alt="">
+      <p class="hint">Upload to <a href="https://imgur.com/upload" target="_blank" rel="noopener">imgur.com/upload</a>, open the image in a new tab, and paste its link here.</p>
+      <label>Colours (comma separated)<input type="text" id="aqColors" placeholder="Black, Brown, Nude"></label>
+      <button class="link-btn" type="button" onclick="setAllColors('aq')">Use all colours</button>
+      <div class="two">
+        <label>Badge<select id="aqBadge" onchange="toggleCustomBadge('aq')"><option value="none">None</option><option value="new">New</option><option value="hot">Hot</option><option value="sale">Sale</option><option value="custom">Custom…</option></select></label>
+        <label>In this week’s edit?<select id="aqHot"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      </div>
+      <input type="text" id="aqBadgeCustom" class="custom-badge" placeholder="e.g. Limited">
+      <label>Description (shown in this week’s edit)<textarea id="aqDesc"></textarea></label>
+      <div class="modal-actions"><button class="btn dark" type="button" onclick="saveNewProduct()">Add product</button><button class="btn line" type="button" onclick="closeAddModal()">Cancel</button></div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+</body>
+</html>

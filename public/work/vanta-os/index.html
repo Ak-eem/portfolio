@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#07090c">
+  <title>Vanta OS · Preview</title>
+  <meta name="description" content="Vanta: a personal AI operating system. One assistant that watches your projects, runs tasks safely and talks back. Preview, in development.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307090c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%238fd3ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%238fd3ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="idle">
+  <div class="shell">
+    <!-- Rail -->
+    <nav class="rail" aria-label="Vanta modules">
+      <a class="rail-logo" href="#" aria-label="Vanta home"><span></span></a>
+      <button class="rail-btn active" type="button" data-panel="core" aria-label="Core" title="Core"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg></button>
+      <button class="rail-btn" type="button" data-panel="watchers" aria-label="Watchers" title="Watchers"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+      <button class="rail-btn" type="button" data-panel="tasks" aria-label="Tasks" title="Tasks"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></button>
+      <button class="rail-btn" type="button" data-panel="guard" aria-label="Command guard" title="Command guard"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></button>
+      <span class="rail-space"></span>
+      <button class="rail-btn" type="button" id="voiceToggle" aria-pressed="false" aria-label="Spoken replies" title="Spoken replies"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c3 3 3 7 0 10"/></svg></button>
+    </nav>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="top">
+        <div class="brand">VANTA <span class="tag">Preview · in development</span></div>
+        <div class="status" id="status" role="status" aria-live="polite"><i></i><span id="statusText">Connecting to core…</span></div>
+        <div class="top-end"><span class="clock" id="clock">--:--</span><kbd>⌘K</kbd></div>
+        <button class="sys-btn" id="sysBtn" type="button" aria-controls="systems" aria-expanded="false">Systems <span id="alertCount">1</span></button>
+      </header>
+
+      <section class="stage" id="stage">
+        <div class="core" id="core" aria-hidden="true"><canvas id="orb"></canvas></div>
+        <div class="greeting" id="greeting">
+          <h1 id="hello">Good evening.</h1>
+          <p id="summary">3 watchers running · 1 new alert · workspace clean</p>
+          <div class="suggest" id="suggest">
+            <button type="button">Brief me on today</button>
+            <button type="button">Run the tests on Mira</button>
+            <button type="button">Watch the news on Nigerian fintech</button>
+            <button type="button">rm -rf ~/projects</button>
+          </div>
+        </div>
+        <ol class="stream" id="stream" aria-live="polite" aria-label="Conversation"></ol>
+      </section>
+
+      <form class="command" id="command" autocomplete="off">
+        <div class="modes" role="radiogroup" aria-label="Mode">
+          <button type="button" role="radio" aria-checked="true" data-mode="chat">Chat</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="task">Task</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="orchestrate">Orchestrate</button>
+        </div>
+        <div class="bar">
+          <label class="sr-only" for="input">Talk to Vanta</label>
+          <textarea id="input" rows="1" placeholder="Ask Vanta anything, or give it a task…" enterkeyhint="send"></textarea>
+          <button class="mic" id="mic" type="button" aria-label="Speak to Vanta" title="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="foot-note">Vanta never runs a command off its allowlist. <span id="modeNote">Chat mode.</span></p>
+      </form>
+    </main>
+
+    <!-- Systems -->
+    <aside class="systems" id="systems" aria-label="Systems">
+      <button class="systems-handle" id="systemsHandle" type="button" aria-label="Close systems"><i></i></button>
+      <div class="systems-inner">
+        <section class="card" data-card="core">
+          <h2>Core</h2>
+          <dl class="kv">
+            <div><dt>Model</dt><dd id="kvModel">Groq · fast</dd></div>
+            <div><dt>Fallback</dt><dd>OpenRouter</dd></div>
+            <div><dt>Link</dt><dd id="kvLink">Socket.IO</dd></div>
+            <div><dt>Latency</dt><dd id="kvLatency">—</dd></div>
+          </dl>
+        </section>
+        <section class="card" data-card="watchers">
+          <h2>Watchers <small>daemon</small></h2>
+          <ul class="watch" id="watchers">
+            <li><i class="ok"></i><span><b>Mira</b>tests · main</span><em>passing</em></li>
+            <li><i class="warn"></i><span><b>Fintech news</b>Nigeria · keywords</span><em>1 new</em></li>
+            <li><i class="ok"></i><span><b>Portfolio</b>deploy</span><em>live</em></li>
+          </ul>
+        </section>
+        <section class="card" data-card="tasks">
+          <h2>Tasks</h2>
+          <ul class="tasks" id="tasks"><li class="empty">Nothing running.</li></ul>
+        </section>
+        <section class="card" data-card="guard">
+          <h2>Command guard</h2>
+          <p class="guard-line"><b id="guardCount">0</b> blocked today</p>
+          <p class="guard-allow">Allowlist: <code>python</code> <code>node</code> <code>npm</code> <code>git</code></p>
+          <p class="guard-last" id="guardLast">Workspace writes are path-checked. No shell.</p>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
