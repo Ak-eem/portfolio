@@ -290,3 +290,4 @@ em { font-style: normal; color: var(--volt); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+.logo { min-height: 44px; }
