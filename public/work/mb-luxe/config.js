@@ -1,0 +1,1 @@
+window.MBLUXE = { demo: true };

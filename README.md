@@ -1,55 +1,63 @@
-# Akeem Ganikale — Portfolio
+# Akeem Ganikale: The Drawing Set
 
-A polished, mobile-first single-page portfolio for **Akeem Ganikale**, a Lagos-based computer engineer. The site is framework-free and served as static files. The live homepage is `index.html`, which loads `styles.css`; no build step is required.
+Portfolio of Akeem Ganikale, founder & lead engineer of [Mira](https://miraapp.com.ng).
+Built with **React, TypeScript and Vite**; motion with GSAP ScrollTrigger and Lenis. Type: Newsreader, Instrument Sans and IBM Plex Mono, all self-hosted.
 
-## Included
+## The concept
 
-- Responsive, mobile-first layout with desktop enhancements
-- Semantic HTML, a skip-to-main-content link, and visible keyboard-focus styles
-- Four project case studies: Mira, Vanta, Sentinel, and MB Luxe
-- Contact links for WhatsApp, email, and GitHub
-- Static HTML and CSS; the root homepage currently loads no JavaScript
+The site is presented as an engineer's set of drawings, drafted at night: near-black drafting paper, chalk line work, and one Lagos-streetlight orange for markups. Each section is a numbered sheet:
 
-Some additional CSS and JavaScript files are present in the repository but are not linked by the root homepage. They do not provide active page interactions unless they are explicitly connected in `index.html`.
+| Sheet | Section | What happens |
+|---|---|---|
+| 00 | Cover | The name traces in as an outline, then fills; a plotter line sweeps the grid. |
+| 01 | Brief | The statement lights up word by word; a hand-drawn circle marks the point. A looping toolchain of the tech I build with, and a detailed spec sheet. |
+| 02–05 | Mira, Vanta, Sentinel, MB Luxé | **Fig. A** is a system drawing that traces itself as you read; it hands over to **Fig. B**, the product as built (or, for Sentinel, the results as tested). |
+| 06 | Lab | Self-initiated concept pieces (see below). |
+| 07 | Field procedure | How I take a failing app to "it just works". |
+| 08 | Contact | |
+
+Every claim in the case studies is traceable to the live product or the project itself. Keep it that way when editing. The portfolio deliberately links to live products and demos, never to source code.
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve the repository root with any static server:
-
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then visit `http://localhost:8000`.
+`npm run build` type-checks and builds to `dist/`; `npm run preview` serves the build.
 
-## Smoke-test
+## Lab pieces and hosted demos
 
-Start the documented server from the repository root and open the homepage. Using only the keyboard, press `Tab` through the visible links, confirm the focus indicator stays visible as it moves, and press `Enter` on a link to check that it works.
+These live in their own folders on the Desktop and are copied into the portfolio by `npm run sync:lab`:
 
-For a not-found check, request a nonexistent path such as `/this-route-should-not-exist` on a server that supports custom static 404 pages. Confirm it displays the repository's `404.html`, then activate **Return to the portfolio** and confirm it opens the intended homepage. The documented Python server does not automatically route missing paths to `404.html`; perform this check on a suitably configured server or deployment. GitHub Pages and Vercel can differ by configuration, so verify the deployed behavior.
+| Desktop folder | Published at | What it is |
+|---|---|---|
+| `current-ev` | `/lab/current/index.html` | **Current**, an electric ride-hailing concept with a working booking prototype |
+| `mira-film` | `/lab/mira-film/index.html` | **Mira, the film**, a scroll-driven launch film |
+| `lagos-after-dark` | `/lab/after-dark/index.html` | **Lagos After Dark**, an interactive photo essay of Lagos at night |
+| `vanta-os` | `/work/vanta-os/index.html` | **Vanta OS**, the interface preview for Vanta |
+| `mb-luxe-collection` | `/work/mb-luxe/index.html` | **MB Luxé** redesign, copied in **demo mode** (built-in catalogue, no live database) |
 
-## Deploy
+Run `npm run sync:lab` after editing any of them. Set `LAB_DIR` if the folders live somewhere else.
 
-This repository has no build step. For GitHub Pages, set the Pages source to the `main` branch and root folder. For Vercel, import the repository and use its default static configuration.
+## Where things live
 
-The root HTML uses origin-root asset paths such as `/styles.css` and `/favicon.svg`. These work when the site is served from the domain root; a GitHub Pages project URL under `/portfolio/` needs adjusted asset paths or a root/custom domain.
+- `src/data/site.ts`: name, role, **contact details (add your email / WhatsApp here)**, sheet list
+- `src/data/projects.ts`: case-study copy, stats, links and screenshots
+- `src/data/lab.ts`: Lab cards
+- `src/data/stack.ts`: the toolchain loop (icons from Simple Icons, CC0)
+- `src/components/Drawings.tsx`: the hand-authored SVG system drawings
+- `src/components/*`: one component per sheet
+- `src/lib/scroll.ts`: GSAP/Lenis setup, anchor handling, the "trace a drawing" helpers
+- `src/styles.css`: all styling (mobile-first)
+- `public/work/*.webp`: product screenshots; `public/lab/posters/*.webp`: Lab posters; `public/og-image.png`: share image
 
-## Files
+## Performance & accessibility notes
 
-- `index.html` — homepage structure, copy, metadata, and project content
-- `styles.css` — linked responsive layout and visual styling
-- `404.html` — custom not-found page with a route back to the portfolio
-- `ACCESSIBILITY.md` — accessibility review checklist and references
-- `favicon.svg` — browser tab icon
-- `og-image.svg` — social sharing image
-- `robots.txt` — crawler directives
-- `sitemap.xml` — portfolio sitemap entry
-- `.nojekyll` — prevents GitHub Pages from running Jekyll processing
-
-The following files are also in the repository but are not linked by the root `index.html`; `styles.css` does not import the extra stylesheets. They are not part of the live homepage's current styling or behavior:
-
-- `scroll-expand.css`
-- `stack-loop.css`
-- `robot-background.css`
-- `immersive-sections.css`
-- `script.js`
+- Only `transform`, `opacity`, `clip-path` and SVG stroke offsets animate.
+- Sticky figures use native `position: sticky`, not scroll-jacking pins.
+- Smooth scrolling (Lenis) is enabled for mouse/trackpad only; phones keep native momentum scrolling.
+- The paper grain and header blur are desktop-only.
+- With `prefers-reduced-motion`, nothing animates and every drawing is shown complete.
+- See `ACCESSIBILITY.md` for the review checklist.
