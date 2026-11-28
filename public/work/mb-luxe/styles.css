@@ -280,3 +280,5 @@ body.admin-mode .edit-card-btn { display: block; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+.logo { display: inline-flex; align-items: center; min-height: 44px; }
+@media (pointer: coarse) { .swatch { width: 30px; height: 30px; } }

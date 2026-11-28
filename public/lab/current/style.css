@@ -250,12 +250,22 @@ em { font-style: normal; color: var(--volt); }
 .city-line.was { opacity: 0; transform: translateY(-40%); }
 .city-car { position: absolute; left: 0; bottom: 14vh; width: min(70vw, 620px); transform: translateX(calc(var(--p, 0) * (100vw + 100%) - 100%)); will-change: transform; }
 .city-car svg { width: 100%; height: auto; overflow: visible; }
-.city-car .body { fill: #1b1b1e; stroke: var(--volt); stroke-width: 2; }
-.city-car .glass { fill: rgba(255, 214, 10, 0.22); }
-.city-car .line { stroke: rgba(255, 214, 10, 0.5); stroke-width: 1.5; }
-.city-car .wheel { fill: #0b0b0c; stroke: #3a3a3e; stroke-width: 4; }
+.city-car .body { fill: #16161a; stroke: var(--volt); stroke-width: 1.6; stroke-linejoin: round; }
+.city-car .glass { fill: rgba(255, 214, 10, 0.16); stroke: rgba(255, 214, 10, 0.5); stroke-width: 1; }
+.city-car .seam, .city-car .scoop { fill: none; stroke: rgba(255, 214, 10, 0.35); stroke-width: 1.2; stroke-linecap: round; }
+.city-car .crease { fill: none; stroke: rgba(255, 214, 10, 0.55); stroke-width: 1.2; }
+.city-car .headlight { fill: none; stroke: #fff6d8; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px #ffd60a); }
+.city-car .taillight { fill: none; stroke: #ff3b30; stroke-width: 3; stroke-linecap: round; }
+.city-car .tire { fill: #09090a; stroke: #2a2a2e; stroke-width: 3; }
+.city-car .rim { fill: #1e1e22; stroke: #77777d; stroke-width: 1; }
+.city-car .spokes { transform-box: view-box; }
+.city-car .spokes path { stroke: #b9b9be; stroke-width: 2.4; stroke-linecap: round; }
 .city-car .hub { fill: var(--volt); }
-.city-car .beam { fill: url(#none); fill: rgba(255, 214, 10, 0.12); }
+.city-car .shadow { fill: rgba(0, 0, 0, 0.55); }
+.city-car .beam { fill: rgba(255, 214, 10, 0.1); }
+.city-car .wheel .spokes { transform-origin: var(--wx) 92px; transform: rotate(calc(var(--p, 0) * 2400deg)); }
+.city-car .wheel:nth-of-type(1) { --wx: 98px; }
+.city-car .wheel:nth-of-type(2) { --wx: 352px; }
 .city-progress { position: absolute; left: var(--pad); right: var(--pad); bottom: 8vh; height: 1px; background: var(--line); }
 .city-progress i { position: absolute; inset: 0; background: var(--volt); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
@@ -280,3 +290,4 @@ em { font-style: normal; color: var(--volt); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+.logo { min-height: 44px; }

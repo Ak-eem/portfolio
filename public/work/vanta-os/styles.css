@@ -173,3 +173,7 @@ body.talking .greeting { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+@media (pointer: coarse) {
+  .modes button { min-height: 40px; padding: 0 16px; }
+  .sys-btn { min-height: 40px; }
+}

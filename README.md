@@ -9,7 +9,7 @@ The site is presented as an engineer's set of drawings, drafted at night: near-b
 
 | Sheet | Section | What happens |
 |---|---|---|
-| 00 | Cover | The name traces in as an outline, then fills; a plotter line sweeps the grid. |
+| 00 | Cover | The name traces in as an outline, then fills; a plotter line sweeps the grid. On desktop, a coordinate readout follows the cursor. |
 | 01 | Brief | The statement lights up word by word; a hand-drawn circle marks the point. A looping toolchain of the tech I build with, and a detailed spec sheet. |
 | 02–05 | Mira, Vanta, Sentinel, MB Luxé | **Fig. A** is a system drawing that traces itself as you read; it hands over to **Fig. B**, the product as built (or, for Sentinel, the results as tested). |
 | 06 | Lab | Self-initiated concept pieces (see below). |

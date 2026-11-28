@@ -27,7 +27,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
 html.menu-open { overflow: hidden; }
 body {
   margin: 0;
@@ -231,6 +231,21 @@ em { font-style: italic; color: var(--signal); }
 .reg-br { bottom: 10px; right: 8px; }
 
 
+.readout {
+  position: absolute; top: -100vh; left: 0; width: 1px; height: 200vh;
+  background: rgba(236, 231, 218, 0.09); pointer-events: none;
+  opacity: 0; transition: opacity 0.3s;
+}
+.readout::before {
+  content: ''; position: absolute; top: 100vh; left: -100vw; width: 200vw; height: 1px;
+  background: rgba(236, 231, 218, 0.09);
+}
+.readout::after {
+  content: 'X ' attr(data-x) '   Y ' attr(data-y); white-space: pre;
+  position: absolute; top: calc(100vh + 10px); left: 10px; color: var(--signal);
+}
+.hero.is-pointing .readout { opacity: 1; }
+
 .hero-top { position: relative; display: flex; justify-content: space-between; gap: 16px; color: var(--dim); }
 .hero-top span:first-child { color: var(--chalk-2); }
 .hero-name { position: relative; align-self: center; }
@@ -310,6 +325,7 @@ em { font-style: italic; color: var(--signal); }
 .fact-d { color: var(--chalk-2); font-size: 0.98rem; max-width: 40ch; }
 /* Toolchain: two rows drifting in opposite directions (transform-only, GPU-cheap). */
 .toolchain {
+  overflow: hidden;
   margin: clamp(56px, 8vw, 112px) calc(var(--gutter) * -1) 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -562,4 +578,18 @@ em { font-style: italic; color: var(--signal); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .plotter { display: none; }
+}
+
+/* On a mouse, the crosshair is the cursor on the cover. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero, .hero * { cursor: none; }
+}
+
+/* Phones: slightly larger annotations and comfortable tap targets. */
+@media (max-width: 699px) {
+  .mono { font-size: 0.75rem; }
+  .mark { min-width: 44px; justify-content: center; }
+  .title-block dt, .title-block dd { padding-top: 10px; padding-bottom: 10px; }
+  .case-stats dt { font-size: 0.6875rem; }
+  .stack li, .lab-tags li { font-size: 0.6875rem; }
 }
