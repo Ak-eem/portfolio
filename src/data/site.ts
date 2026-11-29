@@ -1,5 +1,6 @@
 /**
- * Everything personal lives here, so updating contact details never means touching a component.
+ * Everything personal lives here, so updating contact details never means touching a
+ * component.
  * Leave `email` or `whatsapp` empty to hide that button.
  */
 export const site = {
@@ -27,6 +28,7 @@ export const sheets = [
   { id: 'lab', no: '06', label: 'Lab' },
   { id: 'procedure', no: '07', label: 'Procedure' },
   { id: 'contact', no: '08', label: 'Contact' },
+  { id: 'security', no: '09', label: 'Security' },
 ] as const;
 
 export const lastSheet = sheets[sheets.length - 1].no;

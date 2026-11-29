@@ -8,6 +8,7 @@ import Work from './components/Work';
 import Lab from './components/Lab';
 import Procedure from './components/Procedure';
 import Contact from './components/Contact';
+import Security from './components/Security';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -54,6 +55,7 @@ export default function App() {
         <Lab />
         <Procedure />
         <Contact />
+        <Security />
       </main>
       <Footer />
     </>
