@@ -1,6 +1,5 @@
 /**
- * Everything personal lives here, so updating contact details never means touching a
- * component.
+ * Everything personal lives here, so updating contact details never means touching a component.
  * Leave `email` or `whatsapp` empty to hide that button.
  */
 export const site = {
