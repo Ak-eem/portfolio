@@ -6,7 +6,6 @@ export type DrawingId = 'mira' | 'vanta' | 'sentinel' | 'mbluxe';
 
 export interface Project {
   id: DrawingId;
-  sheet: string;
   name: string;
   kind: string;
   role: string;
@@ -24,7 +23,6 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'mira',
-    sheet: 'AG-02',
     name: 'Mira',
     kind: 'AI customer service · SaaS',
     role: 'Founder & lead engineer',
@@ -44,7 +42,6 @@ export const projects: Project[] = [
   },
   {
     id: 'vanta',
-    sheet: 'AG-03',
     name: 'Vanta',
     kind: 'AI operating system · In development',
     role: 'Design & engineering · in progress',
@@ -61,7 +58,6 @@ export const projects: Project[] = [
   },
   {
     id: 'sentinel',
-    sheet: 'AG-04',
     name: 'Sentinel',
     kind: 'Quant research · Machine learning',
     role: 'Research & engineering',
@@ -82,7 +78,6 @@ export const projects: Project[] = [
   },
   {
     id: 'mbluxe',
-    sheet: 'AG-05',
     name: 'MB Luxé',
     kind: 'Client work · E-commerce',
     role: 'Design & build · 2026 redesign',

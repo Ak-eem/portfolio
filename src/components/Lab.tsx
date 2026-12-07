@@ -25,7 +25,7 @@ export default function Lab() {
   return (
     <section className="lab sheet" id="lab" ref={root} tabIndex={-1} aria-labelledby="lab-title">
       <div className="sheet-head mono">
-        <span>DWG. AG-06</span><span className="rule" aria-hidden="true" /><span>Lab · self-initiated</span>
+        <span>DWG. AG-03</span><span className="rule" aria-hidden="true" /><span>Lab · self-initiated</span>
       </div>
       <div className="lab-intro">
         <h2 id="lab-title" className="display">Lab</h2>

@@ -7,6 +7,7 @@ import Brief from './components/Brief';
 import Work from './components/Work';
 import Lab from './components/Lab';
 import Procedure from './components/Procedure';
+import Security from './components/Security';
 import Contact from './components/Contact';
 import Security from './components/Security';
 import Footer from './components/Footer';
@@ -54,6 +55,7 @@ export default function App() {
         <Work />
         <Lab />
         <Procedure />
+        <Security />
         <Contact />
         <Security />
       </main>

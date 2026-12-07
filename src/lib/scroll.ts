@@ -43,8 +43,8 @@ export function primeDrawing(root: Element) {
   const els = gsap.utils.toArray<SVGElement>(root.querySelectorAll('.dw'));
   const lines = els.filter((el) => el.classList.contains('dw-line'));
   const fades = els.filter((el) => !el.classList.contains('dw-line'));
-  gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
-  gsap.set(fades, { opacity: 0 });
+  if (lines.length) gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
+  if (fades.length) gsap.set(fades, { opacity: 0 });
   return els;
 }
 

@@ -18,17 +18,21 @@ export const site = {
 };
 
 /** The sheets of the drawing set, in page order. Drives the header indicator and the index menu. */
+/** Hero stats: keep every number true and checkable. */
+export const stats = [
+  { value: '7', label: 'Projects built in 2026' },
+  { value: '1', label: 'Live AI product (Mira)' },
+  { value: '1', label: 'Client store (MB Luxé)' },
+];
+
 export const sheets = [
   { id: 'top', no: '00', label: 'Cover' },
   { id: 'brief', no: '01', label: 'Brief' },
-  { id: 'mira', no: '02', label: 'Mira' },
-  { id: 'vanta', no: '03', label: 'Vanta' },
-  { id: 'sentinel', no: '04', label: 'Sentinel' },
-  { id: 'mbluxe', no: '05', label: 'MB Luxé' },
-  { id: 'lab', no: '06', label: 'Lab' },
-  { id: 'procedure', no: '07', label: 'Procedure' },
-  { id: 'contact', no: '08', label: 'Contact' },
-  { id: 'security', no: '09', label: 'Security' },
+  { id: 'work', no: '02', label: 'Work' },
+  { id: 'lab', no: '03', label: 'Lab' },
+  { id: 'procedure', no: '04', label: 'Procedure' },
+  { id: 'security', no: '05', label: 'Security' },
+  { id: 'contact', no: '06', label: 'Contact' },
 ] as const;
 
 export const lastSheet = sheets[sheets.length - 1].no;

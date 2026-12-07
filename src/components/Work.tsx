@@ -1,107 +1,63 @@
-import { useRef } from 'react';
-import { gsap, useGSAP, primeDrawing, traceInto } from '../lib/scroll';
-import { projects, type Project } from '../data/projects';
+import { useEffect, useRef, useState } from 'react';
+import { gsap, ScrollTrigger, useGSAP, primeDrawing, traceInto, goTo, getLenis } from '../lib/scroll';
+import { projects, type Project, type DrawingId } from '../data/projects';
 import { Drawing, SentinelResults } from './Drawings';
 
-/**
- * One sheet per project. The figure is sticky on wide screens (native, no scroll-jacking):
- * Fig. A, the system drawing, traces itself as you read, then Fig. B, the thing as built, takes over.
- * On phones the two figures simply stack and each traces as it comes into view.
- */
-function Case({ project, index }: { project: Project; index: number }) {
+type TextView = 'brief' | 'build' | 'hard';
+type FigView = 'built' | 'drawing';
+
+const textViews: { id: TextView; label: string }[] = [
+  { id: 'brief', label: 'The brief' },
+  { id: 'build', label: 'What I built' },
+  { id: 'hard', label: 'The hard part' },
+];
+
+const fromHash = () => projects.find((p) => `#${p.id}` === window.location.hash)?.id ?? null;
+
+/** The one open project: a short summary, with the long writing and the drawing a tap away. */
+function Case({ project, onClose }: { project: Project; onClose: () => void }) {
   const root = useRef<HTMLElement>(null);
+  const [text, setText] = useState<TextView>('brief');
+  const [fig, setFig] = useState<FigView>('built');
 
   useGSAP(() => {
-    const el = root.current!;
-    const figA = el.querySelector('.fig-a')!;
-    const figB = el.querySelector('.fig-b')!;
     const mm = gsap.matchMedia();
-
-    mm.add({
-      wide: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-      narrow: '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
-    }, (ctx) => {
-      const { wide } = ctx.conditions as { wide: boolean; narrow: boolean };
-      const aEls = primeDrawing(figA);
-      const bEls = project.poster ? [] : primeDrawing(figB);
-
-      gsap.from(el.querySelectorAll('.case-title .ch'), {
-        yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.03,
-        scrollTrigger: { trigger: el.querySelector('.case-title'), start: 'top 88%' },
-      });
-      gsap.from(el.querySelectorAll('.case-block, .case-stats, .case-foot'), {
-        y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08,
-        scrollTrigger: { trigger: el.querySelector('.case-text'), start: 'top 80%' },
-      });
-
-      if (wide) {
-        gsap.set(figB, { clipPath: 'inset(100% 0 0 0)' });
-        gsap.set(el.querySelector('.fig-tag-b'), { opacity: 0.35 });
-        const tl = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: el.querySelector('.case-body'),
-            start: 'top 70%',
-            end: 'bottom 85%',
-            scrub: 0.6,
-          },
-        });
-        traceInto(tl, aEls, 0, 0.5);
-        tl.to(figB, { clipPath: 'inset(0% 0 0 0)', duration: 0.18, ease: 'power2.inOut' }, 0.62)
-          .to(figA, { opacity: 0.12, duration: 0.18 }, 0.62)
-          .to(el.querySelector('.fig-tag-a'), { opacity: 0.35, duration: 0.1 }, 0.62)
-          .to(el.querySelector('.fig-tag-b'), { opacity: 1, duration: 0.1 }, 0.62);
-        if (bEls.length) traceInto(tl, bEls, 0.72, 0.26);
-        tl.to({}, { duration: 0.02 }, 0.98);
-      } else {
-        const ta = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: figA, start: 'top 88%', end: 'bottom 55%', scrub: 0.5 },
-        });
-        traceInto(ta, aEls, 0, 1);
-        if (bEls.length) {
-          const tb = gsap.timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: { trigger: figB, start: 'top 88%', end: 'bottom 55%', scrub: 0.5 },
-          });
-          traceInto(tb, bEls, 0, 1);
-        }
-      }
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(root.current, { opacity: 0, y: 24, duration: 0.6, ease: 'expo.out' });
     });
     return () => mm.revert();
   }, { scope: root });
 
-  const flip = index % 2 === 1;
+  // Trace whichever figure has just been shown. Results charts count as drawings too.
+  useGSAP(() => {
+    const el = root.current!.querySelector(fig === 'drawing' ? '.fig-a' : '.fig-b')!;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const els = primeDrawing(el);
+      if (els.length) traceInto(gsap.timeline(), els, 0, 1.4);
+    });
+    return () => mm.revert();
+  }, { scope: root, dependencies: [fig], revertOnUpdate: true });
 
   return (
-    <article className={`case sheet${flip ? ' is-flipped' : ''}`} id={project.id} ref={root} tabIndex={-1} aria-labelledby={`${project.id}-title`}>
+    <article className="case" id={project.id} ref={root} tabIndex={-1} aria-labelledby={`${project.id}-title`}>
       <header className="case-head">
-        <div className="sheet-head mono">
-          <span>DWG. {project.sheet}</span><span className="rule" aria-hidden="true" /><span>{project.kind}</span>
+        <div>
+          <p className="case-role mono"><span className="dot" aria-hidden="true" />{project.kind}</p>
+          <h3 className="case-title" id={`${project.id}-title`}>{project.name}</h3>
+          <p className="case-lede">{project.lede}</p>
         </div>
-        <h3 className="case-title" id={`${project.id}-title`} aria-label={project.name}>
-          {[...project.name].map((c, i) => (
-            <span className="ch-mask" key={i} aria-hidden="true"><span className="ch">{c === ' ' ? ' ' : c}</span></span>
-          ))}
-        </h3>
-        <p className="case-lede">{project.lede}</p>
-        <p className="case-role mono"><span className="dot" aria-hidden="true" />{project.role}</p>
+        <button type="button" className="btn-line case-close" onClick={onClose}>Close <span aria-hidden="true">×</span></button>
       </header>
 
       <div className="case-body">
         <div className="case-text">
-          <div className="case-block">
-            <h4 className="mono"><span>01</span> The brief</h4>
-            <p>{project.brief}</p>
+          <div className="seg mono" role="group" aria-label="About this project">
+            {textViews.map((v) => (
+              <button type="button" key={v.id} aria-pressed={text === v.id} onClick={() => setText(v.id)}>{v.label}</button>
+            ))}
           </div>
-          <div className="case-block">
-            <h4 className="mono"><span>02</span> What I built</h4>
-            <p>{project.build}</p>
-          </div>
-          <div className="case-block is-hard">
-            <h4 className="mono"><span>03</span> The hard part</h4>
-            <p>{project.hard}</p>
-          </div>
+          <p className="case-copy" aria-live="polite">{project[text]}</p>
           {project.stats && (
             <dl className="case-stats">
               {project.stats.map((s) => (
@@ -109,56 +65,106 @@ function Case({ project, index }: { project: Project; index: number }) {
               ))}
             </dl>
           )}
-          <div className="case-foot">
-            <ul className="stack mono" aria-label="Stack">
-              {project.stack.map((s) => <li key={s}>{s}</li>)}
-            </ul>
-            {project.links.length > 0 && (
-              <div className="case-links">
-                {project.links.map((l) => (
-                  <a key={l.href} className="btn-line" href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label} <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
+          <p className="case-role mono">{project.role}</p>
+          <ul className="stack mono" aria-label="Stack">
+            {project.stack.map((s) => <li key={s}>{s}</li>)}
+          </ul>
+          {project.links.length > 0 && (
+            <div className="case-links">
+              {project.links.map((l) => (
+                <a key={l.href} className="btn-line" href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="case-figure">
-          <div className="fig-tags mono" aria-hidden="true">
-            <span className="fig-tag-a">Fig. A · Drawing</span>
-            <span className="fig-tag-b">Fig. B · {project.poster ? 'As built' : 'As tested'}</span>
+          <div className="seg mono" role="group" aria-label="Figure">
+            <button type="button" aria-pressed={fig === 'built'} onClick={() => setFig('built')}>{project.poster ? 'As built' : 'As tested'}</button>
+            <button type="button" aria-pressed={fig === 'drawing'} onClick={() => setFig('drawing')}>How it works</button>
           </div>
-          <div className="fig-stage">
-            <figure className="fig fig-a">
-              <Drawing id={project.id} />
-              <figcaption className="sr-only">System drawing of {project.name}</figcaption>
-            </figure>
-            <figure className="fig fig-b">
-              {project.poster ? (
-                <div className="browser">
-                  <div className="browser-bar mono" aria-hidden="true">
-                    <i /><i /><i /><span>{project.poster.url}</span>
-                  </div>
-                  <img src={project.poster.src} alt={project.poster.alt} width={1440} height={900} loading="lazy" decoding="async" />
+          <figure className="fig fig-a" hidden={fig !== 'drawing'}>
+            <Drawing id={project.id} />
+            <figcaption className="sr-only">System drawing of {project.name}</figcaption>
+          </figure>
+          <figure className="fig fig-b" hidden={fig !== 'built'}>
+            {project.poster ? (
+              <div className="browser">
+                <div className="browser-bar mono" aria-hidden="true">
+                  <i /><i /><i /><span>{project.poster.url}</span>
                 </div>
-              ) : (
-                <SentinelResults />
-              )}
-              <figcaption className="sr-only">{project.poster ? `${project.name} as built` : `${project.name} results`}</figcaption>
-            </figure>
-          </div>
+                <img src={project.poster.src} alt={project.poster.alt} width={1440} height={900} decoding="async" />
+              </div>
+            ) : (
+              <SentinelResults />
+            )}
+            <figcaption className="sr-only">{project.poster ? `${project.name} as built` : `${project.name} results`}</figcaption>
+          </figure>
         </div>
       </div>
     </article>
   );
 }
 
+/** Sheet 02: pick a project. Only the chosen one is written out, which keeps the page short. */
 export default function Work() {
+  const [picked, setPicked] = useState<DrawingId | null>(fromHash);
+  const mounted = useRef(false);
+  const project = projects.find((p) => p.id === picked);
+
+  useEffect(() => {
+    const onHash = () => { const id = fromHash(); if (id) setPicked(id); };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // The page height just changed: re-measure, then bring the chosen project into view.
+  useEffect(() => {
+    if (!mounted.current && !picked) { mounted.current = true; return; }
+    mounted.current = true;
+    const frame = requestAnimationFrame(() => {
+      getLenis()?.resize();
+      ScrollTrigger.refresh();
+      if (picked) goTo(`#${picked}`);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [picked]);
+
+  const close = () => {
+    const id = picked;
+    setPicked(null);
+    history.replaceState(null, '', '#work');
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-pick="${id}"]`)?.focus());
+  };
+
   return (
-    <section className="work" id="work" aria-label="Selected work">
-      {projects.map((p, i) => <Case key={p.id} project={p} index={i} />)}
+    <section className="work sheet" id="work" tabIndex={-1} aria-labelledby="work-title">
+      <div className="sheet-head mono">
+        <span>DWG. AG-02</span><span className="rule" aria-hidden="true" /><span>Selected work</span>
+      </div>
+      <div className="proc-intro">
+        <h2 id="work-title" className="display">Pick a <em>project</em></h2>
+        <p>Tap one to see what it does, how I built it and the hard part.</p>
+      </div>
+      <ul className="picks">
+        {projects.map((p) => (
+          <li key={p.id}>
+            <button type="button" className="pick" data-pick={p.id} aria-expanded={picked === p.id}
+              onClick={() => (picked === p.id ? close() : setPicked(p.id))}>
+              <span className="pick-media">
+                {p.poster
+                  ? <img src={p.poster.src} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+                  : <span className="pick-stat">{p.stats?.[0].value}<small className="mono">{p.stats?.[0].label}</small></span>}
+              </span>
+              <span className="pick-name">{p.name}</span>
+              <span className="pick-kind mono">{p.kind}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {project && <Case key={project.id} project={project} onClose={close} />}
     </section>
   );
 }
