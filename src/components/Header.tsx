@@ -1,18 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { gsap, ScrollTrigger, useGSAP, handleAnchor, getLenis, goTo } from '../lib/scroll';
-import { sheets, lastSheet, site } from '../data/site';
-
-function useLagosTime() {
-  const fmt = () =>
-    new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hour12: false })
-      .format(new Date());
-  const [time, setTime] = useState(fmt);
-  useEffect(() => {
-    const id = window.setInterval(() => setTime(fmt()), 15000);
-    return () => window.clearInterval(id);
-  }, []);
-  return time;
-}
+import { sheets, site } from '../data/site';
 
 /** Which sheet is under the header right now. */
 function useCurrentSheet() {
@@ -38,7 +26,6 @@ export default function Header() {
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const time = useLagosTime();
   const current = useCurrentSheet();
 
   // Publish the header height so sections and anchors can clear it.
@@ -89,12 +76,9 @@ export default function Header() {
           <span className="mark-name">{site.name}</span>
         </a>
         <p className="sheet-now mono" aria-live="off">
-          <span className="sheet-no">{current.no}</span>
-          <span className="sheet-of">/ {lastSheet}</span>
           <span className="sheet-label">{current.label}</span>
         </p>
         <div className="header-end">
-          <p className="clock mono"><span className="pulse" aria-hidden="true" />Lagos {time}</p>
           <button
             ref={buttonRef}
             className="menu-button mono"

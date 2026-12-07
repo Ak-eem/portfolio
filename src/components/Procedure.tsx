@@ -41,7 +41,7 @@ export default function Procedure() {
   return (
     <section className="procedure sheet" id="procedure" ref={root} tabIndex={-1} aria-labelledby="proc-title">
       <div className="sheet-head mono">
-        <span>DWG. AG-07</span><span className="rule" aria-hidden="true" /><span>Field procedure</span>
+        <span>DWG. AG-04</span><span className="rule" aria-hidden="true" /><span>Field procedure</span>
       </div>
       <div className="proc-intro">
         <h2 id="proc-title" className="display">Making apps <em>dependable</em></h2>

@@ -27,7 +27,7 @@ export default function Contact() {
   return (
     <section className="contact sheet" id="contact" ref={root} tabIndex={-1} aria-labelledby="contact-title">
       <div className="sheet-head mono">
-        <span>DWG. AG-08</span><span className="rule" aria-hidden="true" /><span>Contact</span>
+        <span>DWG. AG-06</span><span className="rule" aria-hidden="true" /><span>Contact</span>
       </div>
       <h2 className="contact-title display" id="contact-title">
         <span className="contact-line"><span>Let’s build</span></span>
