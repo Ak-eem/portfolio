@@ -19,9 +19,9 @@ export const site = {
 /** The sheets of the drawing set, in page order. Drives the header indicator and the index menu. */
 /** Hero stats: keep every number true and checkable. */
 export const stats = [
-  { value: '7', label: 'Projects built in 2026' },
+  { value: '8', label: 'Projects built in 2026' },
   { value: '1', label: 'Live AI product (Mira)' },
-  { value: '1', label: 'Client store (MB Luxé)' },
+  { value: '2', label: 'Client sites (MB Luxé, TEB Solar)' },
 ];
 
 export const sheets = [

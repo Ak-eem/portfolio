@@ -216,11 +216,31 @@ function Luxe() {
   );
 }
 
+function Teb() {
+  return (
+    <Frame h={250} label="System diagram of the TEB Solar site: solar panels feed an inverter, which charges a battery that powers the home; a load calculator leads to a WhatsApp quote.">
+      <Box x={col(0)} y={20} title="Panels" sub="catch the sun" />
+      <Box x={col(1)} y={20} title="Inverter" sub="makes it usable" />
+      <Box x={col(2)} y={20} title="Battery" sub="keeps it for night" />
+      <Wire pts={[[120, 46], [140, 46]]} />
+      <Wire pts={[[260, 46], [280, 46]]} />
+      <Wire pts={[[340, 72], [340, 150]]} hot />
+      <Box x={col(0)} y={150} title="Calculator" sub="appliances → kW" />
+      <Box x={col(1)} y={150} title="WhatsApp" sub="quote, pre-written" hot />
+      <Box x={col(2)} y={150} title="Home" sub="lights stay on" />
+      <Wire pts={[[120, 176], [140, 176]]} hot />
+      <Note x={0} y={118} lines={['what the visitor learns']} />
+      <Note x={0} y={236} lines={['what the visitor does →  one tap to the owner']} />
+    </Frame>
+  );
+}
+
 export function Drawing({ id }: { id: DrawingId }) {
   switch (id) {
     case 'mira': return <Mira />;
     case 'vanta': return <Vanta />;
     case 'sentinel': return <Sentinel />;
     case 'mbluxe': return <Luxe />;
+    case 'teb': return <Teb />;
   }
 }

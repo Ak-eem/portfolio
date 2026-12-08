@@ -2,7 +2,7 @@
  * Case studies. Every claim here is traceable to the live product or the public repository;
  * keep it that way when editing, because a reviewer can (and will) click through.
  */
-export type DrawingId = 'mira' | 'vanta' | 'sentinel' | 'mbluxe';
+export type DrawingId = 'mira' | 'vanta' | 'sentinel' | 'mbluxe' | 'teb';
 
 export interface Project {
   id: DrawingId;
@@ -91,5 +91,21 @@ export const projects: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Firebase', 'WhatsApp ordering', 'Mira widget', 'Vercel'],
     links: [{ label: 'View the redesign', href: '/work/mb-luxe/index.html' }],
     poster: { src: '/work/mbluxe.webp', url: 'MB Luxé Collection · 2026 redesign', alt: 'MB Luxé storefront redesign: “Shoes & bags for the discerning woman”, beside a photo of a woman holding a coral tote.' },
+  },
+  {
+    id: 'teb',
+    name: 'TEB Solar',
+    kind: 'Client work · Local business site',
+    role: 'Design & build · 2026',
+    lede: 'A site for a solar installer in Onitsha, built for one job: get people to message him on WhatsApp, with a load calculator and a day of sun on the page.',
+    brief:
+      'TEB Solar supplies panels, inverters and lithium batteries, installs them and comes back to fix them. His customers find him through phones and word of mouth, not search ads, so the site has to answer “what do I need, and how do I reach him?” quickly. Every page leads to a WhatsApp message with the quote request already written.',
+    build:
+      'A React and Vite site with an energy-flow walkthrough (panels, inverter, battery, home) in plain words, a load calculator where visitors switch on their appliances and see the system size they need, a gallery of his real installations, and an FAQ. A sun arc in the hero follows the time of day. Quote and repair buttons open WhatsApp with the message ready to send.',
+    hard:
+      'It had to look like his business, not a template, and still be fast on a phone with weak data. So the type and colour come from the product itself (solar yellow, inverter-screen readouts, red cable), the photos are his own, and animation is limited to places that explain something, like the flow and the calculator.',
+    stack: ['React', 'Vite', 'GSAP', 'Motion', 'WhatsApp quotes', 'Vercel'],
+    links: [{ label: 'teb-solar.vercel.app', href: 'https://teb-solar.vercel.app' }],
+    poster: { src: '/work/teb-solar.webp', url: 'teb-solar.vercel.app', alt: 'TEB Solar homepage: “Solar power for your home” on a solar-yellow page, with a sun arc and a photo of an inverter and lithium battery on a wall.' },
   },
 ];
