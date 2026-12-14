@@ -366,7 +366,7 @@ em { font-style: italic; color: var(--signal); }
 .pick-stat small { color: var(--dim); font-size: 0.5625rem; line-height: 1.4; }
 .pick-name { font: 400 clamp(1.4rem, 2.4vw, 2.2rem)/1.05 var(--serif); letter-spacing: -0.02em; }
 .pick-kind { color: var(--dim); font-size: 0.625rem; line-height: 1.5; }
-@media (min-width: 900px) { .picks { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } .picks li:last-child:nth-child(odd) { grid-column: auto; } }
+@media (min-width: 900px) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .picks li:last-child:nth-child(odd) { grid-column: auto; } }
 
 .case { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--signal); scroll-margin-top: var(--header-h); }
 .case:focus { outline: none; }

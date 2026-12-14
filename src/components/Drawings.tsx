@@ -235,9 +235,29 @@ function Teb() {
   );
 }
 
+function Hop() {
+  return (
+    <Frame h={250} label="System diagram of Hop: a trip or a day of stops goes into Hop's Lagos model of real roads, hourly traffic and 2026 fares, with live traffic when a key is set. It answers when to leave, reroutes around a jam, and decides whether to ride or rent a car for the day.">
+      <Box x={col(0)} y={20} title="Your trip" sub="or a day of stops" />
+      <Box x={col(1)} y={20} title="Lagos model" sub="roads · hours · fares" />
+      <Box x={col(2)} y={20} title="Live traffic" sub="when a key is set" />
+      <Wire pts={[[120, 46], [140, 46]]} />
+      <Wire pts={[[280, 46], [260, 46]]} />
+      <Wire pts={[[200, 72], [200, 110], [60, 110], [60, 150]]} hot />
+      <Wire pts={[[200, 110], [200, 150]]} />
+      <Wire pts={[[200, 110], [340, 110], [340, 150]]} hot />
+      <Box x={col(0)} y={150} title="When to leave" sub="the hour that wins" hot />
+      <Box x={col(1)} y={150} title="Reroute" sub="jam ahead → go round" />
+      <Box x={col(2)} y={150} title="Ride or rent" sub="the day, costed 4 ways" hot />
+      <Note x={0} y={236} lines={['what maps leave open →  the two calls Hop makes']} />
+    </Frame>
+  );
+}
+
 export function Drawing({ id }: { id: DrawingId }) {
   switch (id) {
     case 'mira': return <Mira />;
+    case 'hop': return <Hop />;
     case 'vanta': return <Vanta />;
     case 'sentinel': return <Sentinel />;
     case 'mbluxe': return <Luxe />;

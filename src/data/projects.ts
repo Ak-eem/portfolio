@@ -2,7 +2,7 @@
  * Case studies. Every claim here is traceable to the live product or the public repository;
  * keep it that way when editing, because a reviewer can (and will) click through.
  */
-export type DrawingId = 'mira' | 'vanta' | 'sentinel' | 'mbluxe' | 'teb';
+export type DrawingId = 'mira' | 'hop' | 'vanta' | 'sentinel' | 'mbluxe' | 'teb';
 
 export interface Project {
   id: DrawingId;
@@ -39,6 +39,27 @@ export const projects: Project[] = [
       { label: 'Live demo', href: 'https://mira-eight-tau.vercel.app/' },
     ],
     poster: { src: '/work/mira.webp', url: 'miraapp.com.ng', alt: 'Mira’s homepage: “Every customer question, answered with confidence.”' },
+  },
+  {
+    id: 'hop',
+    name: 'Hop',
+    kind: 'Lagos commute planner · 1st place, Claude Builder Club',
+    role: 'Engineering · team 3code · Dec 2026',
+    lede: 'Maps show you the road. Hop makes the call for Lagos commuters: the hour that saves you the jam, and whether one car for the day beats paying for every ride.',
+    brief:
+      'Google Maps already gives Lagos BRT, danfo and keke directions, so Hop doesn’t compete on routes. It answers the two questions maps leave open: when to leave, and ride or rent. It won 1st place in the Claude Builder Club’s Project Submission Challenge at Miva Open University in December 2026.',
+    build:
+      'A React 19 and Vite app on MapLibre with Hop’s own map style, and an API of Vercel Functions. Plan your day costs up to eight stops four ways: public transport, ride-hail for every trip, one rented car, and a car with a driver. Arrive by finds the latest safe time to leave, Flying in plans the way on from the airport, and a live trip replays the drive and reroutes you around a jam that appears ahead.',
+    hard:
+      'Being honest with no live traffic feed. Google’s live traffic needs a billing card, and TomTom and HERE have no real-time traffic for Nigeria, so Hop runs on a simulated Lagos model, labels it, and switches to live readings the moment a key is set. The routes are real roads from OpenStreetMap, the prices are 2026 market rates, and the model’s verdict is published even when it isn’t flattering: public transport usually wins on cost, and renting only beats ride-hail on busy days.',
+    stats: [
+      { value: '1st', label: 'Claude Builder Club challenge, Miva Open University' },
+      { value: '1,711', label: 'real Lagos road routes from OpenStreetMap' },
+      { value: '4', label: 'ways each day is costed' },
+    ],
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'MapLibre', 'OpenStreetMap / OSRM', 'Vercel Functions'],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/3codedevs/Hop' }],
+    poster: { src: '/work/hop.jpg', url: 'Hop · demo app', alt: 'Hop’s demo app: a “Where to?” planner with Leave at or Arrive by, Plan your day, Flying in and Driver days, beside Hop’s own map of Lagos.' },
   },
   {
     id: 'vanta',
