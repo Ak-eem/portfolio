@@ -44,7 +44,7 @@ export const projects: Project[] = [
     id: 'hop',
     name: 'Hop',
     kind: 'Lagos commute planner · 1st place, Claude Builder Club',
-    role: 'Engineering · team 3code · Dec 2026',
+    role: 'Team leader & lead engineer · team 3code · Dec 2026',
     lede: 'Maps show you the road. Hop makes the call for Lagos commuters: the hour that saves you the jam, and whether one car for the day beats paying for every ride.',
     brief:
       'Google Maps already gives Lagos BRT, danfo and keke directions, so Hop doesn’t compete on routes. It answers the two questions maps leave open: when to leave, and ride or rent. It won 1st place in the Claude Builder Club’s Project Submission Challenge at Miva Open University in December 2026.',
