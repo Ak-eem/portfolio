@@ -58,10 +58,7 @@ export const projects: Project[] = [
       { value: '4', label: 'ways each day is costed' },
     ],
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'MapLibre', 'OpenStreetMap / OSRM', 'Vercel Functions'],
-    links: [
-      { label: 'Try the demo', href: 'https://hop-umber-tau.vercel.app/app' },
-      { label: 'Source on GitHub', href: 'https://github.com/3codedevs/Hop' },
-    ],
+    links: [{ label: 'Try the demo', href: 'https://hop-umber-tau.vercel.app/app' }],
     poster: { src: 'work/hop.jpg', url: 'hop-umber-tau.vercel.app/app', alt: 'Hop’s demo app: a “Where to?” planner with Leave at or Arrive by, Plan your day, Flying in and Driver days, beside Hop’s own map of Lagos.' },
   },
   {

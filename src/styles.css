@@ -286,9 +286,10 @@ em { font-style: italic; color: var(--signal); }
   font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em;
   font-size: clamp(2rem, 4.8vw, 4.7rem); line-height: 1.08; max-width: 22em;
 }
-.circled { position: relative; white-space: nowrap; color: var(--chalk); margin-inline: 0.12em 0.22em; }
+/* inline-block: the box is exactly one line tall, so the ring hugs these two words and never reaches the line above. */
+.circled { position: relative; display: inline-block; white-space: nowrap; color: var(--chalk); margin-right: 0.16em; }
 .circle-mark {
-  position: absolute; left: -9%; top: -20%; width: 118%; height: 140%;
+  position: absolute; left: -7%; top: -13%; width: 116%; height: 128%;
   overflow: visible; pointer-events: none;
 }
 .circle-mark path {

@@ -72,7 +72,7 @@ export default function Brief() {
         <span className="circled">
           <Words text={circled} />
           <svg className="circle-mark" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength={1} d="M150 8C70 6 10 22 8 50c-2 30 70 44 150 42 80-2 136-16 134-46C290 18 220 4 120 10 96 12 74 16 60 22" />
+            <path pathLength={1} d="M14 56C8 30 82 10 156 10c76 0 134 14 134 40 0 28-62 42-140 42C72 92 10 80 10 54 10 40 28 30 54 24" />
           </svg>
         </span>{' '}
         <Words text={after} />
