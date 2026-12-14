@@ -4,9 +4,9 @@ import { site, stats } from '../data/site';
 
 /** The work stands in for a portrait: three real screens, newest on top. */
 const shots = [
-  { id: 'vanta', src: '/work/vanta-os.webp' },
-  { id: 'mbluxe', src: '/work/mbluxe.webp' },
-  { id: 'mira', src: '/work/mira.webp' },
+  { id: 'vanta', src: 'work/vanta-os.webp' },
+  { id: 'mbluxe', src: 'work/mbluxe.webp' },
+  { id: 'mira', src: 'work/mira.webp' },
 ];
 
 /**

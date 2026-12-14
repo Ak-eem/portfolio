@@ -38,7 +38,7 @@ export const projects: Project[] = [
       { label: 'miraapp.com.ng', href: 'https://miraapp.com.ng' },
       { label: 'Live demo', href: 'https://mira-eight-tau.vercel.app/' },
     ],
-    poster: { src: '/work/mira.webp', url: 'miraapp.com.ng', alt: 'Mira’s homepage: “Every customer question, answered with confidence.”' },
+    poster: { src: 'work/mira.webp', url: 'miraapp.com.ng', alt: 'Mira’s homepage: “Every customer question, answered with confidence.”' },
   },
   {
     id: 'hop',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     ],
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'MapLibre', 'OpenStreetMap / OSRM', 'Vercel Functions'],
     links: [{ label: 'Source on GitHub', href: 'https://github.com/3codedevs/Hop' }],
-    poster: { src: '/work/hop.jpg', url: 'Hop · demo app', alt: 'Hop’s demo app: a “Where to?” planner with Leave at or Arrive by, Plan your day, Flying in and Driver days, beside Hop’s own map of Lagos.' },
+    poster: { src: 'work/hop.jpg', url: 'Hop · demo app', alt: 'Hop’s demo app: a “Where to?” planner with Leave at or Arrive by, Plan your day, Flying in and Driver days, beside Hop’s own map of Lagos.' },
   },
   {
     id: 'vanta',
@@ -74,8 +74,8 @@ export const projects: Project[] = [
     hard:
       'An assistant that can act has to be safe by default, so the model is treated as untrusted input. Generated commands run against an allowlist with shell=False, and rm, curl, bash and PowerShell are rejected outright. Writes that try to leave the workspace through absolute paths, ../ or unsafe symlinks are blocked. Each request stages in its own temp directory, and access is token-gated with a staged lockout.',
     stack: ['Python', 'Flask', 'Socket.IO', 'Playwright', 'Groq', 'OpenRouter', 'Web Speech API', 'Canvas'],
-    links: [{ label: 'Try the interface', href: '/work/vanta-os/index.html' }],
-    poster: { src: '/work/vanta-os.webp', url: 'Vanta OS · preview', alt: 'Vanta OS: a glowing particle orb above “Good evening, Akeem.”, suggested commands, a command bar, and system panels for core, watchers, tasks and the command guard.' },
+    links: [{ label: 'Try the interface', href: 'work/vanta-os/index.html' }],
+    poster: { src: 'work/vanta-os.webp', url: 'Vanta OS · preview', alt: 'Vanta OS: a glowing particle orb above “Good evening, Akeem.”, suggested commands, a command bar, and system panels for core, watchers, tasks and the command guard.' },
   },
   {
     id: 'sentinel',
@@ -110,8 +110,8 @@ export const projects: Project[] = [
     hard:
       'Keeping it simple enough to run without me. A small brand needs a store that’s cheap to host and that the owner can update alone, so there’s no framework and no build step. It’s plain HTML, CSS and JavaScript, with Firebase used only where it earns its place: keeping the catalogue in sync.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Firebase', 'WhatsApp ordering', 'Mira widget', 'Vercel'],
-    links: [{ label: 'View the redesign', href: '/work/mb-luxe/index.html' }],
-    poster: { src: '/work/mbluxe.webp', url: 'MB Luxé Collection · 2026 redesign', alt: 'MB Luxé storefront redesign: “Shoes & bags for the discerning woman”, beside a photo of a woman holding a coral tote.' },
+    links: [{ label: 'View the redesign', href: 'work/mb-luxe/index.html' }],
+    poster: { src: 'work/mbluxe.webp', url: 'MB Luxé Collection · 2026 redesign', alt: 'MB Luxé storefront redesign: “Shoes & bags for the discerning woman”, beside a photo of a woman holding a coral tote.' },
   },
   {
     id: 'teb',
@@ -127,6 +127,6 @@ export const projects: Project[] = [
       'It had to look like his business, not a template, and still be fast on a phone with weak data. So the type and colour come from the product itself (solar yellow, inverter-screen readouts, red cable), the photos are his own, and animation is limited to places that explain something, like the flow and the calculator.',
     stack: ['React', 'Vite', 'GSAP', 'Motion', 'WhatsApp quotes', 'Vercel'],
     links: [{ label: 'teb-solar.vercel.app', href: 'https://teb-solar.vercel.app' }],
-    poster: { src: '/work/teb-solar.webp', url: 'teb-solar.vercel.app', alt: 'TEB Solar homepage: “Solar power for your home” on a solar-yellow page, with a sun arc and a photo of an inverter and lithium battery on a wall.' },
+    poster: { src: 'work/teb-solar.webp', url: 'teb-solar.vercel.app', alt: 'TEB Solar homepage: “Solar power for your home” on a solar-yellow page, with a sun arc and a photo of an inverter and lithium battery on a wall.' },
   },
 ];

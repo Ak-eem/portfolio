@@ -38,7 +38,7 @@ export default function Lab() {
       <ol className="lab-grid">
         {lab.map((p, i) => (
           <li className={`lab-card${i === 0 ? ' is-lead' : ''}`} key={p.slug}>
-            <a href={`/lab/${p.slug}/index.html`} target="_blank" rel="noopener" aria-label={`${p.title}: ${p.kind}. Opens in a new tab.`}>
+            <a href={`lab/${p.slug}/index.html`} target="_blank" rel="noopener" aria-label={`${p.title}: ${p.kind}. Opens in a new tab.`}>
               <div className="lab-media">
                 <img src={p.poster} alt="" width={1440} height={900} loading="lazy" decoding="async" />
                 <span className="lab-open mono" aria-hidden="true">Open ↗</span>
