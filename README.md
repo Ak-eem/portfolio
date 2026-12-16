@@ -34,7 +34,7 @@ These live in their own folders in `Desktop/project` and are copied into the por
 | Folder in `project` | Published at | What it is |
 |---|---|---|
 | `concepts/bloom-zobo/site` | `/lab/bloom/index.html` | **Bloom**, a zobo brand concept you pour by scrolling |
-| `concepts/current-ev` | `/lab/current/index.html` | **Current**, an electric ride-hailing concept with a working booking prototype |
+| `concepts/current-ev/site` | `/lab/current/index.html` | **Current**, a scroll film of an electric hypercar, with a working booking prototype |
 | `concepts/mira-film` | `/lab/mira-film/index.html` | **Mira, the film**, a scroll-driven launch film |
 | `concepts/lagos-after-dark` | `/lab/after-dark/index.html` | **Lagos After Dark**, an interactive photo essay of Lagos at night |
 | `apps/vanta-os` | `/work/vanta-os/index.html` | **Vanta OS**, the interface preview for Vanta |

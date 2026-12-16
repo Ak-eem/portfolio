@@ -7,7 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const naira = (n) => '₦' + Math.round(n).toLocaleString('en-NG');
-  const KEY = 'current-demo-v1';
+  const KEY = 'current-demo-v2';
 
   /* ---------- Data ---------- */
   const PICKUP = [100, 200];
@@ -20,11 +20,13 @@
   };
   const APPROACH = 'M40 290 L 40 240 L 100 240 L 100 200';
   const RIDES = [
-    { id: 'go', name: 'Current Go', note: '4 seats · 3 min away', k: 1, cls: '' },
-    { id: 'quiet', name: 'Current Quiet', note: 'No calls, no music, just ride', k: 1.1, cls: 'quiet' },
-    { id: 'xl', name: 'Current XL', note: '6 seats · 7 min away', k: 1.45, cls: 'xl' },
+    { id: 'go', name: 'Current', note: 'One passenger, 3 min away', k: 1, cars: 1 },
+    { id: 'quiet', name: 'Current Quiet', note: 'No calls, no music, just ride', k: 1.1, cars: 1 },
+    { id: 'two', name: 'Current Two', note: 'Two cars, so nobody rides alone', k: 1.9, cars: 2 },
   ];
-  const DRIVER = { name: 'Tunde A.', initials: 'TA', car: 'BYD Dolphin · Graphite', plate: 'LAG 482 KJ', rating: '4.92', battery: 86 };
+  const DRIVER = { name: 'Tunde A.', initials: 'TA', car: 'Titanium, one seat free', plate: 'LAG 482 KJ', rating: '4.92', battery: 86 };
+  const PETROL = 0.1; // litres per km for an ordinary petrol car: 10 L per 100 km
+  const PARKED = { x: 40, y: 290, ang: 0 };
   const T = { matching: 2600, arriving: 14000, ontrip: 18000 };
 
   /* ---------- Elements ---------- */
@@ -118,6 +120,7 @@
     return { x: a.x, y: a.y, ang: Number.isFinite(ang) ? ang : 0 };
   }
   function placeCar(el, pos) {
+    el.dataset.ang = pos.ang;
     el.setAttribute('transform', `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)}) rotate(${pos.ang.toFixed(1)})`);
   }
 
@@ -131,27 +134,27 @@
     let html = '';
     if (s === 'idle') {
       html = `
-        <p class="s-title">Good evening. Where to?</p>
+        <p class="s-title">Where to?</p>
         <div class="search"><i></i>Search Lagos</div>
         <div class="rows">${Object.entries(DESTS).map(([id, x]) => `
           <button class="row" data-act="dest" data-id="${id}">
-            <span class="row-ico" aria-hidden="true">↗</span>
-            <span class="row-main"><b>${x.name}</b><span>${x.area} · ${x.km} km</span></span>
+            <span class="row-ico" aria-hidden="true"></span>
+            <span class="row-main"><b>${x.name}</b><span>${x.area}, ${x.km} km</span></span>
             <span class="row-end">${naira(x.fare)}</span>
           </button>`).join('')}
         </div>`;
     } else if (s === 'choose') {
       html = `
         <p class="s-title">${d.name}</p>
-        <p class="s-sub">${d.km} km · about ${d.mins} min via Third Mainland Bridge</p>
+        <p class="s-sub">${d.km} km, about ${d.mins} min via Third Mainland Bridge</p>
         <div class="rows" role="radiogroup" aria-label="Ride type" style="margin-top:.6em">${RIDES.map((r) => `
           <button class="opt" role="radio" aria-checked="${r.id === truth.ride}" data-act="ride" data-id="${r.id}">
-            <span class="opt-car ${r.cls}" aria-hidden="true"></span>
+            <span class="opt-car" aria-hidden="true">${'<img src="assets/car-thumb.webp" width="176" height="76" alt="">'.repeat(r.cars)}</span>
             <span class="row-main"><b>${r.name}</b><span>${r.note}</span></span>
             <span class="row-end">${naira(fareOf(r))}</span>
           </button>`).join('')}
         </div>
-        <button class="cta" data-act="confirm">Confirm ${ride().name} · ${naira(fareOf(ride()))}</button>
+        <button class="cta" data-act="confirm">Confirm ${ride().name}, ${naira(fareOf(ride()))}</button>
         <div class="fare-note"><span>Fixed fare, no surge</span><button class="chip" data-act="back" style="border:0">Change</button></div>`;
     } else if (s === 'matching') {
       html = `
@@ -164,17 +167,17 @@
       html = `
         <div style="display:flex;justify-content:space-between;align-items:end;gap:.8em">
           <div><p class="s-sub" style="margin:0">${arriving ? 'Your driver is on the way' : `On the way to ${d.name}`}</p>
-          <p class="eta" id="eta">—</p></div>
+          <p class="eta" id="eta"></p></div>
           <span class="plate">${DRIVER.plate}</span>
         </div>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
         <div class="driver">
           <span class="avatar" aria-hidden="true">${DRIVER.initials}</span>
-          <span class="driver-main"><b>${DRIVER.name} · ★ ${DRIVER.rating}</b><span>${DRIVER.car}</span></span>
+          <span class="driver-main"><b>${DRIVER.name}, ★ ${DRIVER.rating}</b><span>${DRIVER.car}</span></span>
         </div>
         <div class="chips">
-          <span class="chip good" id="batt">⚡ ${DRIVER.battery}% charged</span>
-          ${arriving ? '<span class="chip">Fixed ' + naira(fareOf(ride())) + '</span>' : '<span class="chip" id="co2">0.0 kg CO₂ saved</span>'}
+          <span class="chip good" id="batt">${DRIVER.battery}% charged</span>
+          ${arriving ? '<span class="chip">Fixed ' + naira(fareOf(ride())) + '</span>' : '<span class="chip" id="petrol">0.0 L of petrol not burned</span>'}
         </div>
         <div class="cta-row">
           <button class="cta alt" data-act="share">Share trip</button>
@@ -183,14 +186,14 @@
     } else if (s === 'arrived') {
       html = `
         <p class="s-title center">You’ve arrived</p>
-        <p class="s-sub center">${d.name} · ${d.km} km in a quiet, electric car</p>
+        <p class="s-sub center">${d.name}, ${d.km} km in a quiet, electric car</p>
         <div class="stars" role="radiogroup" aria-label="Rate your driver">${[1, 2, 3, 4, 5].map((n) => `
           <button role="radio" aria-checked="${truth.rating === n}" aria-label="${n} star${n > 1 ? 's' : ''}" class="${truth.rating >= n ? 'on' : ''}" data-act="rate" data-n="${n}">★</button>`).join('')}
         </div>
         <div class="receipt">
           <div><span>${ride().name}, fixed fare</span><b>${naira(fareOf(ride()))}</b></div>
           <div><span>Quoted before booking</span><b>${naira(fareOf(ride()))}</b></div>
-          <div><span>CO₂ avoided</span><b>${(d.km * 0.17).toFixed(1)} kg</b></div>
+          <div><span>Petrol not burned</span><b>${(d.km * PETROL).toFixed(1)} L</b></div>
         </div>
         <button class="cta" data-act="done">Done</button>`;
     }
@@ -198,15 +201,18 @@
     sheet.classList.remove('sheet-in');
     void sheet.offsetWidth;
     sheet.classList.add('sheet-in');
-    car.classList.toggle('on', s === 'arriving' || s === 'ontrip');
+    car.classList.add('on');
     if (!(s === 'arriving' || s === 'ontrip')) ghost.classList.remove('on');
     setRoute();
+    // between trips the car waits where the film left it, or where the trip ended
+    if (s === 'arrived') placeCar(car, pointOn(route, 1));
+    else if (s !== 'arriving' && s !== 'ontrip') placeCar(car, PARKED);
     loop();
   }
 
   function transitionView(next, why) {
     if (view.state === next) return;
-    log(`state ${view.state} → ${next}${why ? ' · ' + why : ''}`, 'state');
+    log(`state ${view.state} → ${next}${why ? ', ' + why : ''}`, 'state');
     view.state = next;
     view.shownPos = null;
     render();
@@ -222,6 +228,7 @@
         return;
       }
       const s = view.state;
+      if (s === 'matching') { raf = requestAnimationFrame(tick); return; } // keep watching the clock until a car is found
       if (s !== 'arriving' && s !== 'ontrip') return;
       const path = pathFor(s);
       // What's actually true right now vs. what the phone knows.
@@ -246,10 +253,10 @@
         if (eta.textContent !== label) eta.textContent = label;
       }
       if (bar) bar.style.transform = `scaleX(${shownP.toFixed(3)})`;
-      const co2 = $('#co2');
-      if (co2) co2.textContent = `${(d.km * 0.17 * shownP).toFixed(1)} kg CO₂ saved`;
+      const petrol = $('#petrol');
+      if (petrol) petrol.textContent = `${(d.km * PETROL * shownP).toFixed(1)} L of petrol not burned`;
       const batt = $('#batt');
-      if (batt && s === 'ontrip') batt.textContent = `⚡ ${Math.round(DRIVER.battery - 9 * shownP)}% charged`;
+      if (batt && s === 'ontrip') batt.textContent = `${Math.round(DRIVER.battery - 9 * shownP)}% charged`;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -277,12 +284,12 @@
     } else {
       if (prev === 'off') reconnect();
       if (next === 'bad') {
-        log('network degraded · location updates arrive in bursts, UI interpolates', 'net');
+        log('network degraded, location updates arrive in bursts, UI interpolates', 'net');
         rxTimer = setInterval(() => {
           if (view.state === 'arriving' || view.state === 'ontrip') view.lastRx = phaseP();
         }, 1500);
       } else {
-        log('network good · realtime updates', 'ok');
+        log('network good, realtime updates', 'ok');
       }
     }
     loop();
@@ -296,7 +303,7 @@
         if (net !== 'off') return;
         retryN++;
         missed += wait;
-        log(`reconnect attempt ${retryN} failed · next in ${Math.min(8, 2 ** retryN)}s`, 'net');
+        log(`reconnect attempt ${retryN} failed, next in ${Math.min(8, 2 ** retryN)}s`, 'net');
         scheduleRetry();
         return;
       }
@@ -307,7 +314,7 @@
   function reconnect() {
     const before = view.state;
     const jumped = settle();
-    log(`socket reconnected · replayed ${Math.max(1, missed)} location updates`, 'ok');
+    log(`socket reconnected, replayed ${Math.max(1, missed)} location updates`, 'ok');
     ghost.classList.remove('on');
     showBanner('Back online. Everything’s synced.', true);
     setTimeout(hideBanner, 1800);
@@ -331,7 +338,7 @@
     truth.state = 'matching';
     truth.t = Date.now();
     save();
-    log(`ride requested · ${ride().name} · ${naira(fareOf(ride()))} fixed`, 'state');
+    log(`ride requested, ${ride().name}, ${naira(fareOf(ride()))} fixed`, 'state');
     transitionView('matching');
   }
   sheet.addEventListener('click', (e) => {
@@ -354,7 +361,7 @@
       if (net === 'off') {
         queued = startMatching;
         toast('Offline: we’ll book the moment you’re back');
-        log('request queued · offline', 'net');
+        log('request queued, offline', 'net');
       } else {
         startMatching();
       }
@@ -372,7 +379,7 @@
       save();
       render();
     } else if (act === 'done') {
-      log(`trip closed · rating ${truth.rating || '—'}`, 'ok');
+      log(`trip closed, rating ${truth.rating || 'none'}`, 'ok');
       truth = fresh();
       save();
       transitionView('idle');
@@ -394,7 +401,7 @@
       truth = restored;
       if (net !== 'off') settle();
       view = { state: truth.state, shownPos: null, lastRx: null };
-      log(`app reopened · restored “${truth.state}” from storage, resynced to server clock`, 'ok');
+      log(`app reopened, restored “${truth.state}” from storage, resynced to server clock`, 'ok');
       render();
     }, 650);
   });
@@ -417,50 +424,7 @@
   /* Boot */
   settle();
   view.state = truth.state;
-  log(truth.state === 'idle' ? 'app ready · waiting for a destination' : `resumed “${truth.state}” after reload`, 'ok');
+  log(truth.state === 'idle' ? 'app ready, waiting for a destination' : `resumed “${truth.state}” after reload`, 'ok');
   render();
 
-  /* ---------- Hero: the wordmark charges up ---------- */
-  const hero = document.querySelector('.hero');
-  const meterVal = document.querySelector('.meter-val');
-  const setCharge = (p) => {
-    hero.style.setProperty('--charge-top', `${(1 - p) * 100}%`);
-    hero.style.setProperty('--charge', p.toFixed(3));
-    meterVal.textContent = `${Math.round(p * 100)}%`;
-  };
-  if (reduce) setCharge(1);
-  else {
-    const t0 = performance.now() + 300;
-    const ease = (x) => 1 - Math.pow(1 - x, 3);
-    const step = (now) => {
-      const x = Math.min(1, Math.max(0, (now - t0) / 2400));
-      setCharge(ease(x));
-      if (x < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  /* ---------- "Why electric": scroll-driven sticky scene ---------- */
-  const city = document.querySelector('.city');
-  const sticky = document.querySelector('.city-sticky');
-  const lines = [...document.querySelectorAll('.city-line')];
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const r = city.getBoundingClientRect();
-      const total = r.height - innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / total));
-      sticky.style.setProperty('--p', p.toFixed(4));
-      const idx = Math.min(lines.length - 1, Math.floor(p * lines.length * 0.999));
-      lines.forEach((l, i) => {
-        l.classList.toggle('is-on', i === idx);
-        l.classList.toggle('was', i < idx);
-      });
-    });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 })();

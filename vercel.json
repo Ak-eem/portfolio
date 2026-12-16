@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/((?!robots\\.txt$).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(GPTBot|ChatGPT|OAI-SearchBot|OAI-AdsBot|ClaudeBot|Claude-User|Claude-Web|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|CCBot|Bytespider|TikTokSpider|Amazonbot|Amzn-|meta-external|Meta-External|meta-webindexer|FacebookBot|cohere-|Diffbot|ImagesiftBot|imageSpider|img2dataset|YouBot|Timpibot|omgili|Webzio|webzio|PetalBot|DeepSeekBot|MistralAI-|AI2Bot|Ai2Bot|GoogleOther|Google-CloudVertexBot|FirecrawlAgent|Firecrawl|ApifyBot|Crawl4AI|TavilyBot|ExaBot|Scrapy|LAIONDownloader|laion-|AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot|HTTrack|WebCopier|WebZIP|WebReaper|WebStripper|SiteSnagger|Teleport|Wget|wget|curl/|python-requests|Python-urllib|python-urllib|aiohttp|python-httpx|Go-http-client|libwww-perl|node-fetch|axios/|colly).*"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    }
+  ]
+}

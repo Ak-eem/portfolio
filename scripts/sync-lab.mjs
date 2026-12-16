@@ -10,7 +10,7 @@ const source = process.env.LAB_DIR || path.resolve(root, '..', '..'); // portfol
 
 const pieces = [
   { from: 'concepts/bloom-zobo/site', to: 'lab/bloom' },
-  { from: 'concepts/current-ev', to: 'lab/current' },
+  { from: 'concepts/current-ev/site', to: 'lab/current' },
   { from: 'concepts/mira-film', to: 'lab/mira-film' },
   { from: 'concepts/lagos-after-dark', to: 'lab/after-dark' },
   { from: 'apps/vanta-os', to: 'work/vanta-os' },
@@ -18,7 +18,7 @@ const pieces = [
   { from: 'clients/mb-luxe-collection', to: 'work/mb-luxe', only: ['index.html', 'styles.css', 'store.js', 'config.js', 'images'], config: 'window.MBLUXE = { demo: true };\n' },
 ];
 
-const skip = /(^|[\\/])(\.git|node_modules)([\\/]|$)|README\.md$|\.(ipynb|py)$/;
+const skip = /(^|[\\/])(\.git|node_modules)([\\/]|$)|(README\.md|robots\.txt)$|\.(ipynb|py)$/;
 
 for (const piece of pieces) {
   const src = path.join(source, piece.from);

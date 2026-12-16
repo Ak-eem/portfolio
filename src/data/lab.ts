@@ -26,9 +26,9 @@ export const lab: LabPiece[] = [
     slug: 'current',
     no: 'L-02',
     title: 'Current',
-    kind: 'Product concept · Electric ride-hailing',
-    line: 'Electric rides across Lagos: a cinematic product site and a working booking prototype, from pickup to arrival, with live battery and route states.',
-    tags: ['Product design', 'Interactive prototype', 'Motion'],
+    kind: 'Product concept · Scroll film',
+    line: 'An electric hypercar you book like a taxi. Scroll to clear the smoke and lift the car apart, then it drives onto the map of a working booking app.',
+    tags: ['Product design', 'AI film', 'Interactive prototype'],
     poster: 'lab/posters/current.webp',
   },
   {
