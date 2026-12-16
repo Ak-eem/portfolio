@@ -13,6 +13,7 @@ The live site is the source of truth: https://portfolio-sepia-three-81.vercel.ap
 
 ## Lab (self-initiated concepts)
 
+- Bloom: a made-up bottled zobo brand whose bottle you fill by scrolling. /lab/bloom/index.html
 - Current: an electric ride-hailing concept with a working booking prototype that survives bad networks and app restarts. /lab/current/index.html
 - Mira, the film: a scroll-driven launch film in six scenes. /lab/mira-film/index.html
 - Lagos After Dark: a generative night archive of Lagos in five plates. /lab/after-dark/index.html

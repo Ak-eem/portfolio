@@ -1,0 +1,39 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --text-title: clamp(1.75rem, 2vw + 0.75rem, 2.75rem);
+  --text-section: clamp(2.5rem, 3.6vw + 1rem, 4.5rem);
+  --text-method: clamp(1.375rem, 1.3vw + 0.75rem, 2rem);
+  --text-pick: clamp(3rem, 6.4vw, 6.5rem);
+  --text-names: clamp(3.5rem, 10.4vw, 10.5rem);
+  --text-giant: clamp(8rem, 37vw, 40rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap: 144px;
+  --z-base: 1; --z-raised: 10; --z-sticky-nav: 300; --z-flood: 400;
+
+  /* the film's own background, exactly */
+  --color-paper: rgb(244 235 222);
+  --color-paper-2: oklch(90% 0.03 75);
+  --color-ink: oklch(24% 0.075 14);
+  --color-muted: oklch(44% 0.06 18);
+  --color-rule: oklch(80% 0.04 60);
+
+  /* out of the bottle */
+  --color-zobo: oklch(26% 0.1 14);
+  --color-names-empty: oklch(38% 0.11 14);
+  --color-hibiscus: oklch(50% 0.195 22);
+  --color-ginger: oklch(78% 0.15 74);
+  --color-pineapple: oklch(89% 0.135 95);
+  --color-cream: oklch(95% 0.02 80);
+
+  --color-accent: var(--color-hibiscus); --color-accent-ink: var(--color-cream); --color-focus: oklch(48% 0.2 22);
+  --color-accent-deep: oklch(42% 0.17 20);
+  --shade-label: linear-gradient(90deg, oklch(20% 0.05 20 / 0.2), oklch(20% 0.05 20 / 0) 30%, oklch(20% 0.05 20 / 0.26));
+
+  --font-display: "Bagel Fat One", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --radius-pill: 999px; --tracking-display: -0.015em;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap: 80px; --gap-columns: 16px; } }

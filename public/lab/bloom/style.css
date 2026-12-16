@@ -1,0 +1,251 @@
+/* Hallmark · shape: one poured film, then four grounds · genre: playful · theme: custom · job: try · idea: "you make the bottle by scrolling, then the page turns the colour of the drink" · motion: one bottle travels the page, every section is poured over the last · vibe: "juicy, loud, warm, Lagos party cold drink"
+ * paper: rgb(244 235 222), the film's own background · accent: oklch(50% 0.195 22) · display: Bagel Fat One · body: Onest · hero: one giant word behind floating hibiscus, sentence and action in the lower corners · nav: wordmark and two links inside the film · footer: one honest statement · imagery: the client's own film and cut-outs from it · signature: the bottle that fills as you scroll
+ * axes: light/rounded-sans/warm · posture: full-palette, hibiscus field, ginger field, pineapple field, zobo ink · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, frame video can stutter on slow phones; a smaller frame set and a still-image page cover it */
+/* Hallmark · waive 23 · full palette posture, the hibiscus field is the ground while the Original flavour is picked and in the footer · the page turns the colour of the drink */
+/* Hallmark · waive 26b · no form control, no aria-disabled anywhere · every flavour and every bottle is always available to pick */
+/* Hallmark · waive 39b · the six tall buttons are the bottles themselves, tapped to change flavour · a bottle cannot be 52px high */
+@import url("./tokens.css");
+@import url("./base.css");
+
+@font-face { font-family: "Bagel Fat One"; src: url("fonts/bagel-fat-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Onest"; src: url("fonts/onest-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html { scroll-padding-top: 0; }
+h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-display); line-height: 1; }
+h2 { font-size: var(--text-section); }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 34ch; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-lg);
+  border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink);
+  font-weight: 600; font-size: var(--text-md); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.button:hover { background: var(--color-accent-deep); }
+.button:active { background: var(--color-zobo); }
+
+/* ---------- the bottle and its label ---------- */
+.bottle { position: relative; display: block; aspect-ratio: 264 / 595; }
+.bottle > img { width: 100%; height: 100%; }
+.bottle > .label { position: absolute; left: 11.8%; width: 76.4%; top: 36.8%; height: 48.2%; }
+.label {
+  container-type: inline-size; display: block; overflow: hidden; border-radius: 2.5% / 1.8%;
+  background: var(--label-ground); color: var(--label-ink); font-family: var(--font-display); line-height: 0.84; text-align: center;
+}
+.label::after { content: ""; position: absolute; inset: 0; background: var(--shade-label); }
+.label__name { position: absolute; inset: 8cqw 0 auto; font-size: 34cqw; letter-spacing: var(--tracking-display); }
+.label__pic { position: absolute; left: 22cqw; bottom: 25cqw; width: 56cqw; height: 44cqw; max-width: none; object-fit: contain; }
+.label__kind { position: absolute; inset: auto 0 7cqw; font-size: 17.5cqw; }
+[data-flavour="original"] { --label-ground: var(--color-hibiscus); --label-ink: var(--color-cream); }
+[data-flavour="ginger"] { --label-ground: var(--color-ginger); --label-ink: var(--color-zobo); }
+[data-flavour="pineapple"] { --label-ground: var(--color-pineapple); --label-ink: var(--color-zobo); }
+
+/* ---------- the film: a plain page first ---------- */
+.stage { position: relative; isolation: isolate; }
+.nav { position: relative; z-index: var(--z-sticky-nav); display: flex; justify-content: space-between; align-items: center; min-height: 72px; }
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-size: 1.75rem; text-decoration: none; color: var(--color-hibiscus); }
+.nav ul { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+.nav li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav li a:hover { text-decoration: underline; }
+.reel { display: none; }
+.beat { padding-block: var(--space-2xl); }
+.still { width: min(100%, 560px); margin-inline: auto; }
+.giant { display: block; font-size: var(--text-giant); line-height: 0.8; letter-spacing: -0.03em; color: var(--color-hibiscus); text-align: center; white-space: nowrap; }
+.giant span { display: inline-block; }
+.opening__rest { display: block; font-size: var(--text-section); }
+.opening__side { display: grid; gap: var(--space-md); justify-items: start; }
+.parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-xl); }
+.parts h3 { font-size: var(--text-title); margin-bottom: var(--space-xs); }
+.parts p { max-width: 22ch; }
+.beat h2 + p { margin-top: var(--space-lg); }
+
+/* stills version: no script, reduced motion or data saver */
+html:not(.film-on) .opening { padding: 0; }
+html:not(.film-on) .opening > .container { position: relative; display: flex; align-items: end; justify-content: space-between; gap: var(--gap-columns); height: calc(100svh - 72px); min-height: 34rem; max-height: 56rem; padding-bottom: var(--space-2xl); }
+html:not(.film-on) .opening .still { position: absolute; left: 50%; top: 0; height: 88%; width: auto; max-width: none; transform: translateX(-50%); }
+html:not(.film-on) .giant { position: absolute; inset-inline: 0; top: 42%; transform: translateY(-54%); mix-blend-mode: multiply; z-index: var(--z-base); font-size: min(var(--text-giant), 48svh); }
+html:not(.film-on) .opening__rest, html:not(.film-on) .opening__side { position: relative; z-index: var(--z-base); }
+html:not(.film-on) .opening__rest { max-width: 9ch; font-size: var(--text-title); line-height: 1.04; }
+html:not(.film-on) .opening__side { width: min(21rem, 50%); }
+html:not(.film-on) [data-beat] > .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: center; gap: var(--gap-columns); }
+html:not(.film-on) .parts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 40rem) {
+  html:not(.film-on) .opening > .container { flex-direction: column; align-items: start; justify-content: end; gap: var(--space-md); }
+  html:not(.film-on) .opening .still { height: auto; width: 100%; }
+  html:not(.film-on) .giant { top: 46vw; font-size: 40vw; }
+  html:not(.film-on) .opening__side { width: 100%; }
+}
+
+/* ---------- the film: pinned and scrubbed, only once the script opts in ---------- */
+.film-on .film { height: calc(680vh + 100svh); margin-bottom: -100svh; }
+.film-on .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.film-on .still { display: none; }
+.film-on .nav { position: absolute; inset: 0 0 auto; }
+.film-on .reel {
+  display: block; position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 16 / 9; transform: translateX(-50%);
+  --lx: 42.35%; --lw: 15.32%;
+}
+.reel canvas {
+  width: 100%; height: 100%; display: block;
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--color-ink) 7%, var(--color-ink) 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--color-ink) 7%, var(--color-ink) 93%, transparent);
+}
+.reel .bottle { position: absolute; left: var(--lx); width: var(--lw); top: 29.27%; visibility: hidden; }
+.film-on .beat { position: absolute; inset: 0; padding-block: 0; pointer-events: none; }
+.film-on .beat a { pointer-events: auto; }
+.film-on .beat:not(.opening) { opacity: 0; visibility: hidden; }
+.film-on .beat > .container { position: relative; height: 100%; }
+/* static, so the giant word can multiply straight onto the film */
+.film-on .beat.opening, .film-on .beat.opening > .container { position: static; }
+.film-on .giant { position: absolute; inset-inline: 0; top: 46%; transform: translateY(-54%); mix-blend-mode: multiply; font-size: min(var(--text-giant), 57svh); }
+.film-on .opening__rest, .film-on .opening__side { position: absolute; bottom: clamp(var(--space-lg), 6svh, var(--space-2xl)); }
+.film-on .opening__rest { left: max(var(--gutter), calc(50% - var(--container) / 2 + var(--gutter))); max-width: 9ch; font-size: var(--text-title); line-height: 1.04; }
+.film-on .opening__side { right: max(var(--gutter), calc(50% - var(--container) / 2 + var(--gutter))); width: 21rem; }
+.film-on .parts { position: absolute; inset: 15% var(--gutter); grid-template-columns: 15rem 15rem; justify-content: space-between; align-content: space-between; }
+.film-on .pour__text, .film-on .done__text { position: absolute; top: 50%; transform: translateY(-50%); width: min(34%, 27rem); }
+.film-on .pour__text { left: var(--gutter); }
+.film-on .done__text { right: var(--gutter); }
+
+@media (max-aspect-ratio: 1/1) {
+  .film-on .film { height: calc(560vh + 100svh); }
+  .film-on .stage { --reel: min(128vw, 60svh); --below: calc(var(--reel) + var(--space-lg)); }
+  .film-on .reel { aspect-ratio: 1; height: var(--reel); top: 0; --lx: 36.4%; --lw: 27.24%; }
+  .reel canvas { -webkit-mask-image: linear-gradient(90deg, var(--color-ink) 89%, transparent); mask-image: linear-gradient(90deg, var(--color-ink) 89%, transparent); }
+  .film-on .giant { top: calc(var(--reel) / 2); font-size: 42vw; }
+  .film-on .opening__rest { bottom: auto; top: var(--below); left: var(--gutter); max-width: none; font-size: var(--text-title); }
+  .film-on .opening__side { left: var(--gutter); right: var(--gutter); width: auto; bottom: auto; top: calc(var(--below) + var(--space-xl)); gap: var(--space-md); }
+  .film-on .parts { inset: var(--below) var(--gutter) auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg) var(--space-md); }
+  .film-on .parts p { font-size: var(--text-sm); line-height: 1.4; }
+  .film-on .pour__text, .film-on .done__text { left: var(--gutter); right: var(--gutter); width: auto; transform: none; top: var(--below); }
+  .film-on .beat h2 + p { margin-top: var(--space-sm); }
+}
+
+/* ---------- flavours: the ground is the flavour ---------- */
+.flavours { background: var(--ground); color: var(--on-ground); --color-focus: var(--on-ground); transition: color var(--dur-short) var(--ease-out); }
+[data-ground="original"] { --ground: var(--color-hibiscus); }
+[data-ground="ginger"] { --ground: var(--color-ginger); }
+[data-ground="pineapple"] { --ground: var(--color-pineapple); }
+.flavours[data-flavour="original"] { --on-ground: var(--color-cream); }
+.flavours[data-flavour="ginger"] { --on-ground: var(--color-zobo); }
+.flavours[data-flavour="pineapple"] { --on-ground: var(--color-zobo); }
+.flavours__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3.4fr) minmax(0, 2.6fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-3xl); }
+.flavours h2 { max-width: 11ch; text-wrap: wrap; }
+.picker { border: 0; margin: var(--space-2xl) 0 0; padding: 0; display: grid; justify-items: start; }
+.picker label { position: relative; display: block; cursor: pointer; font-family: var(--font-display); font-size: var(--text-pick); line-height: 1.06; letter-spacing: var(--tracking-display); transition: transform var(--dur-long) var(--ease-out); }
+.picker label::before { content: ""; position: absolute; left: -0.56em; top: 0.38em; width: 0.36em; height: 0.36em; border-radius: var(--radius-pill); background: currentColor; transform: scale(0); transition: transform var(--dur-short) var(--ease-out); }
+.picker label:has(:checked) { transform: translateX(0.56em); }
+.picker label:has(:checked)::before { transform: scale(1); }
+.picker label:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: 4px; border-radius: var(--space-xs); }
+.picker input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.flavours__bottle { width: min(100%, 300px, 35svh); margin-inline: auto; }
+.flavours__note { display: grid; gap: var(--space-lg); }
+.flavours__note ul { margin: 0; padding: 0; list-style: none; font-weight: 600; line-height: 1.7; }
+
+/* ---------- the six ---------- */
+.six { padding-block: var(--section-gap); }
+.six__head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-md) var(--gap-columns); flex-wrap: wrap; }
+.crate { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap-columns); }
+.crate button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--space-md); transition: transform var(--dur-short) var(--ease-out); }
+.crate button:hover { transform: translateY(-8px); }
+.crate button:active { transform: translateY(0); }
+.six__foot { display: flex; align-items: center; gap: var(--space-lg) var(--space-xl); flex-wrap: wrap; margin-top: var(--space-2xl); }
+.six__count { font-size: var(--text-lead); font-weight: 600; }
+.six__status { flex-basis: 100%; max-width: 60ch; min-height: 1.55em; }
+
+/* ---------- the names ---------- */
+.names { background: var(--color-zobo); color: var(--color-cream); padding-block: var(--section-gap); --color-focus: var(--color-ginger); }
+.names__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--gap-columns); align-items: end; }
+.names ul { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xl) var(--space-2xl); }
+.names li { min-width: 0; }
+.names b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--text-names); line-height: 0.95; letter-spacing: var(--tracking-display); color: var(--color-ginger); }
+.names li span { font-size: var(--text-lead); }
+
+/* ---------- the recipe ---------- */
+.recipe { background: var(--color-ginger); padding-block: var(--section-gap); }
+.pantry { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.pantry__pic { height: 190px; display: flex; align-items: end; gap: var(--space-xs); }
+.pantry__pic img { width: auto; max-height: 100%; min-width: 0; object-fit: contain; }
+.pantry h3 { font-size: var(--text-title); margin-top: var(--space-lg); }
+.pantry p { margin-top: var(--space-2xs); }
+.method { margin-top: var(--space-3xl); display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-lg) var(--gap-columns); align-items: end; }
+.method__text { font-size: var(--text-method); line-height: 1.4; max-width: 46ch; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--color-hibiscus); color: var(--color-cream); padding-block: var(--space-3xl); --color-focus: var(--color-cream); }
+.foot__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-xl) var(--gap-columns); align-items: end; }
+.foot__line { font-family: var(--font-display); font-size: var(--text-section); line-height: 1.04; letter-spacing: var(--tracking-display); max-width: 16ch; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.foot small { display: block; font-size: var(--text-sm); max-width: 40ch; }
+
+@media (max-width: 60rem) {
+  .flavours__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: var(--space-2xl); }
+  .flavours__pick { grid-column: 1 / -1; }
+  .picker { margin-top: var(--space-lg); }
+  .flavours__bottle { width: min(100%, 220px); }
+  .names__head, .method, .foot__grid { grid-template-columns: minmax(0, 1fr); }
+  .pantry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .crate { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }
+  .names ul { gap: var(--space-lg) var(--space-xl); }
+  .pantry__pic { height: 120px; }
+  .film-on .nav li:first-child { display: none; } /* the pour falls right through it */
+}
+@media (hover: none) { .crate button:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .picker label, .picker label::before, .crate button, .flavours, .button { transition: none; } }
+
+/* ---------- motion: every section is poured over the last ---------- */
+.wave, .flood, .pour, .bits { display: none; }
+.film-on .wave { display: block; position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 100px; fill: var(--ground); pointer-events: none; }
+.film-on .flavours, .film-on .six, .film-on .names, .film-on .recipe { position: sticky; min-height: 101svh; display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); }
+.film-on .flavours { z-index: 1; }
+.film-on .six { z-index: 2; background: var(--color-paper); --ground: var(--color-paper); }
+.film-on .names { z-index: 3; --ground: var(--color-zobo); }
+.film-on .recipe { z-index: 4; --ground: var(--color-ginger); }
+.film-on .foot { position: relative; z-index: 5; --ground: var(--color-hibiscus); }
+.film-on main { position: relative; z-index: 0; }
+.anchor + section:focus { outline: none; }
+
+.traveller { position: fixed; left: 0; top: 0; width: min(300px, 35svh); z-index: var(--z-raised); visibility: hidden; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+
+/* the new flavour is poured in from below */
+.film-on .flavours > .container { position: relative; z-index: 2; }
+.film-on .pour { display: block; position: absolute; inset: 0; z-index: 0; background: var(--ground); visibility: hidden; clip-path: none; }
+.film-on .bits { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.bits span { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); }
+.bits img { width: 100%; height: auto; }
+.bits span:nth-child(1) { --x: 43%; --y: 17%; --w: 150px; }
+.bits span:nth-child(2) { --x: 38%; --y: 36%; --w: 60px; }
+.bits span:nth-child(3) { --x: 42%; --y: 58%; --w: 120px; }
+.bits span:nth-child(4) { --x: 39%; --y: 80%; --w: 48px; }
+.bits span:nth-child(5) { --x: 77%; --y: 17%; --w: 120px; }
+.bits span:nth-child(6) { --x: 90%; --y: 24%; --w: 56px; }
+.bits span:nth-child(7) { --x: 83%; --y: 83%; --w: 160px; }
+
+/* the names fill like glasses */
+.film-on .names b { position: relative; color: var(--color-names-empty); }
+.film-on .names b::after { content: attr(data-text); position: absolute; inset: 0; color: var(--color-ginger); clip-path: inset(var(--empty, 0%) -5% -20% -5%); }
+
+.word { display: inline-block; transform-origin: 0 100%; }
+/* the script adds .waiting, so nothing hides without it */
+.film-on .waiting .word, .film-on .waiting[data-enter="rise"], .film-on .waiting label, .film-on .waiting img { opacity: 0; }
+
+/* the flood: covers the page while it loads, then drains. Drains by itself if the script never arrives */
+.film-on .flood { display: grid; place-items: center; position: fixed; inset: 0 0 -100px; z-index: var(--z-flood); background: var(--ground); --ground: var(--color-hibiscus); color: var(--color-cream); transform: translateY(-100px); animation: drain 900ms var(--ease-in-out) 6s forwards; pointer-events: none; }
+.film-on .flood.is-driven { animation: none; }
+.flood .wave { bottom: calc(100% - 1px); }
+.flood__word { font-family: var(--font-display); font-size: var(--text-pick); line-height: 1; padding-top: 100px; }
+@keyframes drain { to { transform: translateY(110vh); visibility: hidden; } }
+
+@media (max-width: 60rem) {
+  .traveller { width: min(45vw, 220px); }
+  .bits span:nth-child(1) { --x: 88%; --y: 9%; --w: 84px; }
+  .bits span:nth-child(2) { --x: 72%; --y: 23%; --w: 40px; }
+  .bits span:nth-child(3) { --x: 85%; --y: 33%; --w: 92px; }
+  .bits span:nth-child(4) { --x: 63%; --y: 43%; --w: 32px; }
+  .bits span:nth-child(5) { --x: 82%; --y: 47%; --w: 62px; }
+  .bits span:nth-child(6) { --x: 60%; --y: 93%; --w: 40px; }
+  .bits span:nth-child(7) { --x: 84%; --y: 88%; --w: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .flood { display: none; animation: none; } }

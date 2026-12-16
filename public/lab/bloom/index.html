@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom, the zobo you pour by scrolling</title>
+<meta name="description" content="A concept site for a bottled Nigerian hibiscus drink. Scroll to make the bottle, pick a flavour, then cook the real recipe.">
+<meta name="theme-color" content="#f4ebde">
+<link rel="icon" href="assets/hibiscus-a.webp" type="image/webp">
+<link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // The scroll film is opt-in: no script, reduced motion or data saver gets the plain page with stills.
+  (function () {
+    var plain = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (!plain) document.documentElement.classList.add('film-on');
+  })();
+</script>
+</head>
+<body>
+<div class="flood" aria-hidden="true"><svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 102L0 56Q150 40 300 56T600 56T900 56T1200 56L1200 102Z"/></svg><span class="flood__word">Bloom</span></div>
+<main>
+  <section class="film" id="top">
+    <div class="stage">
+      <header class="nav container">
+        <a class="wordmark" href="#top" aria-label="Bloom, back to the top">Bloom</a>
+        <nav aria-label="Main"><ul><li><a href="#flavours">Flavours</a></li><li><a href="#recipe">Recipe</a></li></ul></nav>
+      </header>
+
+      <div class="reel" data-flavour="original" aria-hidden="true">
+        <canvas width="1280" height="720" aria-hidden="true"></canvas>
+        <span class="bottle" data-flavour="original"><img src="assets/bottle.webp" width="396" height="892" alt=""><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/hibiscus-a.webp" width="263" height="322" alt=""><span class="label__kind">Original</span></span></span>
+      </div>
+
+      <div class="beat opening">
+        <div class="container">
+          <h1><span class="visually-hidden">Zobo</span><span class="giant" aria-hidden="true"><span><span class="letter">Z</span><span class="letter">o</span></span><span><span class="letter">b</span><span class="letter">o</span></span></span> <span class="opening__rest">made while you scroll</span></h1>
+          <img class="still" src="assets/still-hibiscus.webp" width="720" height="720" alt="Dried hibiscus flowers floating">
+          <div class="opening__side">
+            <p class="lead">Hibiscus, ginger, pineapple and cloves, poured cold into one bottle.</p>
+            <a class="button" href="#six">Fill a six</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat" data-beat="parts">
+        <div class="container">
+          <h2 class="visually-hidden">Four things go in</h2>
+          <img class="still" src="assets/still-swirl.webp" width="720" height="720" alt="Hibiscus, ginger, pineapple and cloves in a spiral" loading="lazy">
+          <ul class="parts">
+            <li><h3>Hibiscus</h3><p>All of the red, and most of the sour.</p></li>
+            <li><h3>Ginger</h3><p>The heat that shows up late.</p></li>
+            <li><h3>Pineapple</h3><p>Sweet, so the sugar can stay home.</p></li>
+            <li><h3>Cloves</h3><p>Only a few. You smell them first.</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="beat" data-beat="pour">
+        <div class="container">
+          <img class="still" src="assets/still-pour.webp" width="720" height="720" alt="Dark red zobo pouring into a glass bottle" loading="lazy">
+          <div class="pour__text">
+            <h2>Boiled, strained, left to go cold</h2>
+            <p class="lead">It goes into the bottle the same red it left the pot.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat" data-beat="done">
+        <div class="container">
+          <img class="still" src="assets/still-bottle.webp" width="720" height="720" alt="A full, capped bottle of zobo" loading="lazy">
+          <div class="done__text">
+            <h2>Cap on, label on, fridge</h2>
+            <p class="lead">You just made the Original. There are two more.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="anchor" id="flavours"></div>
+  <section class="flavours" data-name="flavours" data-flavour="original" data-ground="original">
+    <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 102L0 56Q150 40 300 56T600 56T900 56T1200 56L1200 102Z"/></svg>
+    <div class="pour" data-ground="original" aria-hidden="true"><svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 102L0 56Q150 40 300 56T600 56T900 56T1200 56L1200 102Z"/></svg></div>
+    <div class="bits" aria-hidden="true"><span><img src="assets/hibiscus-b.webp" alt="" width="317" height="302"></span><span><img src="assets/clove-a.webp" alt="" width="106" height="99"></span><span><img src="assets/hibiscus-c.webp" alt="" width="319" height="270"></span><span><img src="assets/clove-b.webp" alt="" width="76" height="113"></span><span><img src="assets/hibiscus-a.webp" alt="" width="263" height="322"></span><span><img src="assets/clove-c.webp" alt="" width="86" height="112"></span><span><img src="assets/hibiscus-b.webp" alt="" width="317" height="302"></span></div>
+    <div class="container flavours__grid">
+      <div class="flavours__pick">
+        <h2>Every bottle starts with hibiscus</h2>
+        <fieldset class="picker">
+          <legend class="visually-hidden">Choose a flavour</legend>
+          <label><input type="radio" name="flavour" value="original" checked>Original</label>
+          <label><input type="radio" name="flavour" value="ginger">Ginger</label>
+          <label><input type="radio" name="flavour" value="pineapple">Pineapple</label>
+        </fieldset>
+      </div>
+      <span class="bottle flavours__bottle" data-flavour="original"><img src="assets/bottle.webp" width="396" height="892" alt="Bottle of Bloom zobo"><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/hibiscus-a.webp" width="263" height="322" alt=""><span class="label__kind">Original</span></span></span>
+      <div class="flavours__note" aria-live="polite">
+        <p class="lead" data-note>The one from every party. Tart, dark and clove-heavy.</p>
+        <ul data-in><li>Hibiscus</li><li>Cloves</li><li>A little ginger</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="anchor" id="six"></div>
+  <section class="six" data-name="six">
+    <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 102L0 56Q150 40 300 56T600 56T900 56T1200 56L1200 102Z"/></svg>
+    <div class="container">
+      <div class="six__head">
+        <h2>Fill a six</h2>
+        <p class="lead">Tap a bottle to change its flavour.</p>
+      </div>
+      <ul class="crate">
+        <li><button type="button" data-flavour="original" aria-label="Bottle 1, Original. Change flavour"><span class="bottle" data-flavour="original"><img src="assets/bottle.webp" width="396" height="892" alt=""><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/hibiscus-a.webp" width="263" height="322" alt=""><span class="label__kind">Original</span></span></span></button></li>
+        <li><button type="button" data-flavour="ginger" aria-label="Bottle 2, Ginger. Change flavour"><span class="bottle" data-flavour="ginger"><img src="assets/bottle.webp" width="396" height="892" alt=""><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/ginger-a.webp" width="248" height="274" alt=""><span class="label__kind">Ginger</span></span></span></button></li>
+        <li><button type="button" data-flavour="pineapple" aria-label="Bottle 3, Pineapple. Change flavour"><span class="bottle" data-flavour="pineapple"><img src="assets/bottle.webp" width="396" height="892" alt=""><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/pineapple-a.webp" width="182" height="178" alt=""><span class="label__kind">Pineapple</span></span></span></button></li>
+        <li><button type="button" data-flavour="original" aria-label="Bottle 4, Original. Change flavour"><span class="bottle" data-flavour="original"><img src="assets/bottle.webp" width="396" height="892" alt=""><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/hibiscus-a.webp" width="263" height="322" alt=""><span class="label__kind">Original</span></span></span></button></li>
+        <li><button type="button" data-flavour="ginger" aria-label="Bottle 5, Ginger. Change flavour"><span class="bottle" data-flavour="ginger"><img src="assets/bottle.webp" width="396" height="892" alt=""><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/ginger-a.webp" width="248" height="274" alt=""><span class="label__kind">Ginger</span></span></span></button></li>
+        <li><button type="button" data-flavour="pineapple" aria-label="Bottle 6, Pineapple. Change flavour"><span class="bottle" data-flavour="pineapple"><img src="assets/bottle.webp" width="396" height="892" alt=""><span class="label" aria-hidden="true"><span class="label__name">Bloom<br>zobo</span><img class="label__pic" src="assets/pineapple-a.webp" width="182" height="178" alt=""><span class="label__kind">Pineapple</span></span></span></button></li>
+      </ul>
+      <div class="six__foot">
+        <button type="button" class="button" data-order>Order this six</button>
+        <p class="six__count num" data-count aria-live="polite">2 Original, 2 Ginger, 2 Pineapple</p>
+        <p class="six__status" role="status" data-status></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="anchor" id="names"></div>
+  <section class="names" data-name="names">
+    <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 102L0 56Q150 40 300 56T600 56T900 56T1200 56L1200 102Z"/></svg>
+    <div class="container">
+      <div class="names__head">
+        <h2>One flower, six names</h2>
+        <p class="lead">The plant is Hibiscus sabdariffa. What you call the drink depends on where you are standing.</p>
+      </div>
+      <ul>
+        <li><b data-text="Zobo">Zobo</b><span>Nigeria</span></li>
+        <li><b data-text="Sobolo">Sobolo</b><span>Ghana</span></li>
+        <li><b data-text="Bissap">Bissap</b><span>Senegal</span></li>
+        <li><b data-text="Karkade">Karkade</b><span>Egypt</span></li>
+        <li><b data-text="Sorrel">Sorrel</b><span>Jamaica</span></li>
+        <li><b data-text="Jamaica">Jamaica</b><span>Mexico</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="anchor" id="recipe"></div>
+  <section class="recipe" data-name="recipe">
+    <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 102L0 56Q150 40 300 56T600 56T900 56T1200 56L1200 102Z"/></svg>
+    <div class="container">
+      <h2>Make a pot tonight</h2>
+      <ul class="pantry">
+        <li><div class="pantry__pic"><img src="assets/hibiscus-b.webp" width="317" height="302" alt="" loading="lazy"></div><h3>2 cups</h3><p>dried hibiscus, rinsed</p></li>
+        <li><div class="pantry__pic"><img src="assets/ginger-a.webp" width="248" height="274" alt="" loading="lazy"></div><h3>1 thumb</h3><p>fresh ginger, sliced</p></li>
+        <li><div class="pantry__pic"><img src="assets/pineapple-a.webp" width="182" height="178" alt="" loading="lazy"></div><h3>Half</h3><p>a ripe pineapple</p></li>
+        <li><div class="pantry__pic"><img src="assets/clove-a.webp" width="106" height="99" alt="" loading="lazy"><img src="assets/clove-c.webp" width="86" height="112" alt="" loading="lazy"><img src="assets/clove-d.webp" width="90" height="112" alt="" loading="lazy"></div><h3>6</h3><p>whole cloves</p></li>
+      </ul>
+      <div class="method">
+        <p class="method__text">Boil the hibiscus, ginger and cloves in 2 litres of water for 15 minutes. Let it cool, then strain it through a clean cloth. Blend the pineapple, strain that in too, and leave it in the fridge overnight.</p>
+        <p class="lead">Taste before you add sugar. The pineapple may have done the job.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 102L0 56Q150 40 300 56T600 56T900 56T1200 56L1200 102Z"/></svg>
+  <div class="container foot__grid">
+    <p class="foot__line">Bloom is made up. The recipe is real.</p>
+    <div>
+      <small>A portfolio concept. The stills and film were generated with Google Gemini and Flow.</small>
+      <a href="#top">Pour it again</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

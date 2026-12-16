@@ -1,4 +1,4 @@
-// Copies the Lab pieces and the hosted project demos from their own Desktop folders into public/,
+// Copies the Lab pieces and the hosted project demos from their own folders in Desktop/project into public/,
 // so they deploy alongside the portfolio.
 // Usage: npm run sync:lab   (override the source folder with LAB_DIR=/path/to/folder)
 import fs from 'node:fs';
@@ -6,15 +6,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = process.env.LAB_DIR || path.resolve(root, '..', '..'); // portfolio/portfolio-main → Desktop
+const source = process.env.LAB_DIR || path.resolve(root, '..', '..'); // portfolio/portfolio-main → Desktop/project
 
 const pieces = [
-  { from: 'current-ev', to: 'lab/current' },
-  { from: 'mira-film', to: 'lab/mira-film' },
-  { from: 'lagos-after-dark', to: 'lab/after-dark' },
-  { from: 'vanta-os', to: 'work/vanta-os' },
+  { from: 'concepts/bloom-zobo/site', to: 'lab/bloom' },
+  { from: 'concepts/current-ev', to: 'lab/current' },
+  { from: 'concepts/mira-film', to: 'lab/mira-film' },
+  { from: 'concepts/lagos-after-dark', to: 'lab/after-dark' },
+  { from: 'apps/vanta-os', to: 'work/vanta-os' },
   // The client store runs in demo mode inside the portfolio: built-in catalogue, no live database.
-  { from: 'mb-luxe-collection', to: 'work/mb-luxe', only: ['index.html', 'styles.css', 'store.js', 'config.js', 'images'], config: 'window.MBLUXE = { demo: true };\n' },
+  { from: 'clients/mb-luxe-collection', to: 'work/mb-luxe', only: ['index.html', 'styles.css', 'store.js', 'config.js', 'images'], config: 'window.MBLUXE = { demo: true };\n' },
 ];
 
 const skip = /(^|[\\/])(\.git|node_modules)([\\/]|$)|README\.md$|\.(ipynb|py)$/;

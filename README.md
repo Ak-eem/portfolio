@@ -29,15 +29,16 @@ npm run dev
 
 ## Lab pieces and hosted demos
 
-These live in their own folders on the Desktop and are copied into the portfolio by `npm run sync:lab`:
+These live in their own folders in `Desktop/project` and are copied into the portfolio by `npm run sync:lab`:
 
-| Desktop folder | Published at | What it is |
+| Folder in `project` | Published at | What it is |
 |---|---|---|
-| `current-ev` | `/lab/current/index.html` | **Current**, an electric ride-hailing concept with a working booking prototype |
-| `mira-film` | `/lab/mira-film/index.html` | **Mira, the film**, a scroll-driven launch film |
-| `lagos-after-dark` | `/lab/after-dark/index.html` | **Lagos After Dark**, an interactive photo essay of Lagos at night |
-| `vanta-os` | `/work/vanta-os/index.html` | **Vanta OS**, the interface preview for Vanta |
-| `mb-luxe-collection` | `/work/mb-luxe/index.html` | **MB Luxé** redesign, copied in **demo mode** (built-in catalogue, no live database) |
+| `concepts/bloom-zobo/site` | `/lab/bloom/index.html` | **Bloom**, a zobo brand concept you pour by scrolling |
+| `concepts/current-ev` | `/lab/current/index.html` | **Current**, an electric ride-hailing concept with a working booking prototype |
+| `concepts/mira-film` | `/lab/mira-film/index.html` | **Mira, the film**, a scroll-driven launch film |
+| `concepts/lagos-after-dark` | `/lab/after-dark/index.html` | **Lagos After Dark**, an interactive photo essay of Lagos at night |
+| `apps/vanta-os` | `/work/vanta-os/index.html` | **Vanta OS**, the interface preview for Vanta |
+| `clients/mb-luxe-collection` | `/work/mb-luxe/index.html` | **MB Luxé** redesign, copied in **demo mode** (built-in catalogue, no live database) |
 
 Run `npm run sync:lab` after editing any of them. Set `LAB_DIR` if the folders live somewhere else.
 
