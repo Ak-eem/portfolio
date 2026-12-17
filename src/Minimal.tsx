@@ -1,0 +1,201 @@
+/**
+ * The minimal portfolio: a calm frame so the work is the loudest thing on the page.
+ * Same data as the drawing-set version (src/data), so every claim stays traceable.
+ */
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import { site, stats } from './data/site';
+import { projects, type Project } from './data/projects';
+import { lab } from './data/lab';
+
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Akeem, I saw your portfolio and I have a project in mind.')}` : '';
+const isExternal = (href: string) => /^https?:/.test(href);
+
+/* Three projects get the full treatment, so nobody has to scroll through six big ones:
+   a client redesign, my own product, and the award winner. The rest sit in a compact row. */
+const byId = (id: string) => projects.find((p) => p.id === id)!;
+const FEATURED = ['mbluxe', 'mira', 'hop'].map(byId);
+const MORE = ['teb', 'vanta', 'sentinel'].map(byId);
+
+const SERVICES = [
+  { title: 'Website redesigns', line: 'A site that looks like your business, loads fast on a phone and turns visitors into messages.', proof: 'MB Luxé, TEB Solar' },
+  { title: 'Web apps and AI tools', line: 'From the interface to the database: dashboards, booking flows and assistants that answer from your own data.', proof: 'Mira, Hop' },
+  { title: 'WhatsApp-first ordering', line: 'Carts, quotes and orders that land in WhatsApp, where your customers already are.', proof: 'MB Luxé, TEB Solar, Mira' },
+];
+
+const TOOLS = ['React', 'Next.js', 'TypeScript', 'Vite', 'Supabase and Postgres', 'Python', 'GSAP', 'Firebase', 'WhatsApp Cloud API', 'Vercel'];
+
+/* A small card for the rest: picture, name, one line, the links, and the case study folded */
+function SmallCard({ p }: { p: Project }) {
+  const live = p.links[0];
+  return (
+    <article className="m-more__card reveal">
+      <a className="m-more__media" href={live ? live.href : `#more-case-${p.id}`} {...(live && isExternal(live.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${p.name}: ${live ? live.label : 'read the case study'}`}>
+        {p.poster
+          ? <img src={p.poster.src} alt={p.poster.alt} width={1440} height={900} loading="lazy" decoding="async" />
+          : <span className="m-more__fig" aria-hidden="true"><b>{p.stats?.[0]?.value}</b>{p.stats?.[0]?.label}</span>}
+      </a>
+      <p className="m-meta">{p.kind}</p>
+      <h3>{p.name}</h3>
+      <p className="m-more__lede">{p.lede}</p>
+      {live && <a className="m-link" href={live.href} {...(isExternal(live.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{live.label}</a>}
+      <details className="m-case" id={`more-case-${p.id}`}>
+        <summary>Read the case study</summary>
+        <div className="m-case__body">
+          <h4>The brief</h4><p>{p.brief}</p>
+          <h4>How it’s built</h4><p>{p.build}</p>
+          <h4>The hard part</h4><p>{p.hard}</p>
+          <p className="m-case__stack">{p.stack.join(', ')}</p>
+        </div>
+      </details>
+    </article>
+  );
+}
+
+function Card({ p, i }: { p: Project; i: number }) {
+  const live = p.links[0];
+  return (
+    <article className="m-work__item reveal" id={`work-${p.id}`}>
+      <a className="m-work__media" href={live ? live.href : `#case-${p.id}`} {...(live && isExternal(live.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${p.name}: ${live ? live.label : 'read the case study'}`}>
+        {p.poster
+          ? <img src={p.poster.src} alt={p.poster.alt} width={1440} height={900} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+          : <div className="m-work__figures" aria-hidden="true">{(p.stats || []).map((s) => <span key={s.label}><b>{s.value}</b>{s.label}</span>)}</div>}
+      </a>
+      <div className="m-work__text">
+        <p className="m-meta"><span>{String(i + 1).padStart(2, '0')}</span><span>{p.kind}</span></p>
+        <h3>{p.name}</h3>
+        <p className="m-work__lede">{p.lede}</p>
+        <div className="m-work__links">
+          {p.links.map((l) => (
+            <a key={l.href} className="m-link" href={l.href} {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>
+          ))}
+        </div>
+        <details className="m-case" id={`case-${p.id}`}>
+          <summary>Read the case study</summary>
+          <div className="m-case__body">
+            <p className="m-meta">{p.role}</p>
+            <h4>The brief</h4><p>{p.brief}</p>
+            <h4>How it’s built</h4><p>{p.build}</p>
+            <h4>The hard part</h4><p>{p.hard}</p>
+            {p.stats && <dl className="m-case__stats">{p.stats.map((s) => <div key={s.label}><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl>}
+            <p className="m-case__stack">{p.stack.join(', ')}</p>
+          </div>
+        </details>
+      </div>
+    </article>
+  );
+}
+
+export default function Minimal() {
+  useEffect(() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Smooth wheel scrolling on mouse and trackpad; phones keep their own native scrolling
+    let lenis: Lenis | null = null, raf = 0;
+    if (!reduce && matchMedia('(pointer: fine)').matches) {
+      lenis = new Lenis({ lerp: 0.11, anchors: { offset: -72 } });
+      const loop = (t: number) => { lenis!.raf(t); raf = requestAnimationFrame(loop); };
+      raf = requestAnimationFrame(loop);
+    }
+    // Sections fade up once as they arrive; visible by default without scripting
+    const els = document.querySelectorAll('.reveal');
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => { io.disconnect(); cancelAnimationFrame(raf); lenis?.destroy(); };
+  }, []);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="m-head">
+        <a className="m-name" href="#top">{site.first} {site.last}</a>
+        <nav className="m-nav" aria-label="Sections">
+          <a href="#work">Work</a><a href="#lab">Lab</a><a href="#about">About</a>
+        </nav>
+        <a className="m-btn m-btn--small" href="#contact">Hire me</a>
+      </header>
+
+      <main id="main">
+        <section className="m-hero" id="top" aria-labelledby="m-hero-title">
+          <p className="m-meta reveal">{site.city}</p>
+          <h1 id="m-hero-title" className="reveal">I design and build websites and products for businesses in Nigeria.</h1>
+          <p className="m-hero__line reveal">Founder of Mira, an AI front desk for businesses. Team leader on Hop, 1st place in the Claude Builder Club challenge at Miva, 2026.</p>
+          <div className="m-hero__actions reveal">
+            <a className="m-btn" href="#work">See my work</a>
+            {wa && <a className="m-btn m-btn--quiet" href={wa} target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>}
+          </div>
+          <dl className="m-stats reveal">
+            {stats.map((s) => <div key={s.label}><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+          </dl>
+        </section>
+
+        <section className="m-section" id="work" aria-labelledby="m-work-title">
+          <div className="m-section__head reveal">
+            <h2 id="m-work-title">Selected work</h2>
+            <p>Three projects in depth. Every one links to the real thing.</p>
+          </div>
+          <div className="m-work">{FEATURED.map((p, i) => <Card key={p.id} p={p} i={i} />)}</div>
+          <div className="m-more">
+            <h3 className="m-more__title reveal">More work</h3>
+            <div className="m-more__grid">{MORE.map((p) => <SmallCard key={p.id} p={p} />)}</div>
+          </div>
+        </section>
+
+        <section className="m-section m-services" aria-labelledby="m-services-title">
+          <div className="m-section__head reveal"><h2 id="m-services-title">What I can do for you</h2></div>
+          <ol className="m-services__list">
+            {SERVICES.map((s, i) => (
+              <li key={s.title} className="reveal">
+                <span className="m-services__n">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{s.title}</h3>
+                <p>{s.line}</p>
+                <p className="m-meta">Like {s.proof}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="m-section" id="lab" aria-labelledby="m-lab-title">
+          <div className="m-section__head reveal">
+            <h2 id="m-lab-title">Lab</h2>
+            <p>Concept pieces where I try out motion and storytelling. Each one is a working build.</p>
+          </div>
+          <ul className="m-lab">
+            {lab.map((l) => (
+              <li key={l.slug} className="reveal">
+                <a className="m-lab__card" href={`lab/${l.slug}/index.html`} target="_blank" rel="noopener noreferrer">
+                  <span className="m-lab__media"><img src={l.poster} alt="" width={1440} height={900} loading="lazy" decoding="async" /></span>
+                  <span className="m-lab__title">{l.title}</span>
+                  <span className="m-lab__line">{l.line}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="m-section m-about" id="about" aria-labelledby="m-about-title">
+          <div className="m-section__head reveal"><h2 id="m-about-title">About</h2></div>
+          <div className="m-about__body reveal">
+            <p className="m-about__lead">I’m {site.first}, founder and lead engineer of Mira, in {site.city.split(',')[0]}. I work end to end: the interface people touch, the server behind it, and the WhatsApp flow customers already use.</p>
+            <p>I build safe by default. Shared databases are fenced with row-level security, AI output is treated as untrusted input, and numbers on my pages are ones you can check.</p>
+            <p className="m-meta">Tools I use</p>
+            <ul className="m-tools">{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        </section>
+
+        <section className="m-contact" id="contact" aria-labelledby="m-contact-title">
+          <h2 id="m-contact-title" className="reveal">Have a project? Let’s talk.</h2>
+          <div className="m-contact__links reveal">
+            {site.email && <a className="m-contact__email" href={`mailto:${site.email}`}>{site.email}</a>}
+            {wa && <a className="m-btn" href={wa} target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>}
+          </div>
+        </section>
+      </main>
+
+      <footer className="m-foot">
+        <span>© 2026 {site.name}, {site.city}</span>
+        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </footer>
+    </>
+  );
+}

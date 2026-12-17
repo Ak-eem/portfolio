@@ -1,0 +1,16 @@
+/* The design switch: the same small pill on both designs, so it never looks like it belongs to one */
+.ds { position: fixed; right: 16px; bottom: 16px; z-index: 9999; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(20, 20, 18, 0.88); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 0.875rem/1 'Cabinet Grotesk', system-ui, sans-serif; }
+.ds button { min-height: 36px; min-width: 56px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: rgba(246, 244, 239, 0.7); font: inherit; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+.ds button:hover { color: #f6f4ef; }
+.ds button[aria-pressed='true'] { background: #f6f4ef; color: #141412; }
+.ds button:focus-visible { outline: 2px solid #ff5b22; outline-offset: 2px; }
+/* A short fade while the other design loads */
+html.ds-leaving body { opacity: 0; transition: opacity 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { html.ds-leaving body { transition: none; } }
+/* Phones: only the design you are not on, as one small button, so it covers less of the page */
+@media (max-width: 600px) {
+  .ds { right: 12px; bottom: 12px; padding: 3px; }
+  .ds button[aria-pressed='true'] { display: none; }
+  .ds button { min-height: 34px; min-width: 0; padding: 0 14px; color: #f6f4ef; }
+  .ds button::before { content: 'Switch to '; opacity: 0.7; }
+}
