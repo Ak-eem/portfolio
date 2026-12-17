@@ -1,62 +1,112 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05060a">
-  <title>Lagos After Dark: a night archive in five plates</title>
-  <meta name="description" content="Five photographs of Lagos at night, brought to life in code: ripples, rush hour, rain, a power cut and sunrise. By Akeem Ganikale.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060a'/%3E%3Cpath d='M4 26V14h4v12zm6 0V8h5v18zm7 0V12h4v14zm6 0V17h5v9z' fill='%23ffb347'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="photos/01-lagoon.webp">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagos After Dark: one danfo, one last trip</title>
+<meta name="description" content="Scroll a yellow danfo through one Lagos night, from 11:40pm to first light, power cut included. Then see real photographs of the city after dark.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f0ae16'/%3E%3Cpath d='M0 13h32v3H0zm0 5h32v3H0z' fill='%23120d05'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/danfo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Motion is opt-in. Reduced motion, data saver or no script gets a plain page with stills.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('film-on');
+</script>
 </head>
 <body>
-  <main class="track" id="track">
-    <div class="stage" id="stage">
-      <div class="photos" id="photos" aria-hidden="true">
-        <img src="photos/01-lagoon.webp" alt="" class="is-on" decoding="async">
-        <img src="photos/02-bridge.webp" alt="" decoding="async" loading="lazy">
-        <img src="photos/03-maryland.webp" alt="" decoding="async" loading="lazy">
-        <img src="photos/04-island.webp" alt="" decoding="async" loading="lazy">
-        <img src="photos/05-sunrise.webp" alt="" decoding="async" loading="lazy">
-      </div>
-      <canvas id="c" aria-hidden="true"></canvas>
-      <div class="vignette" aria-hidden="true"></div>
+<div class="cover" aria-hidden="true"></div>
 
-      <div class="hud mono" aria-hidden="true">
-        <span>Lagos / After Dark</span>
-        <span class="hud-mid"><b id="plateNo">01</b> / 05</span>
-        <span id="coords">6.4474° N 3.3903° E</span>
-      </div>
+<main>
+  <section class="track" id="top">
+    <div class="stage">
+      <header class="nav">
+        <a href="#top" class="nav__time"><span class="visually-hidden">Lagos After Dark, back to the start</span><span aria-hidden="true" data-time>11:40pm</span></a>
+        <a href="#photos">The real photographs</a>
+      </header>
 
-      <div class="intro" id="intro">
-        <p class="mono">A night archive in five plates</p>
-        <h1>Lagos,<br><em>after dark.</em></h1>
-        <p class="mono intro-hint">Scroll to develop · touch to disturb</p>
+      <div class="frame frame--film" aria-hidden="true"><canvas class="film" width="1280" height="720"></canvas></div>
+
+      <div class="sky">
+        <h1 class="sign title"><span>Lagos</span> <span>After</span> <span>Dark</span></h1>
+        <p class="sign clock" aria-hidden="true"></p>
+        <p class="sign shout" aria-hidden="true"><span>Up</span> <span>NEPA!</span></p>
       </div>
 
-      <div class="caption" id="caption" aria-live="polite">
-        <p class="mono cap-k" id="capK">Plate 01 · 02:14</p>
-        <h2 id="capT">The lagoon, Lekki side</h2>
-        <p id="capL">The link bridge stays lit for no one. The water copies it, badly.</p>
-        <p class="mono cap-credit" id="capC"></p>
+      <div class="frame" aria-hidden="true"><canvas class="front" width="1280" height="720"></canvas></div>
+      <canvas class="dark" aria-hidden="true"></canvas>
+
+      <div class="beats">
+        <div class="beat beat--open" data-beat="-2 -1 0.12 0.6">
+          <img class="still" src="assets/still-danfo.webp" width="1280" height="720" alt="A yellow danfo waiting under a streetlight on a wet Lagos road">
+          <p class="say">One danfo, one last trip, from 11:40pm to first light.</p>
+          <button class="button" type="button" data-drive>Start the trip</button>
+        </div>
+        <div class="beat" data-beat="1.5 1.95 2.6 3.05">
+          <img class="still" src="assets/still-bridge.webp" width="1280" height="720" alt="The danfo crossing the Third Mainland Bridge, with city lights across the lagoon" loading="lazy">
+          <h2 class="sign">Third Mainland</h2>
+          <p class="say">Eleven kilometres of water, and nobody to drag lane with.</p>
+        </div>
+        <div class="beat" data-beat="3.75 4.1 4.6 4.8">
+          <img class="still" src="assets/still-street.webp" width="1280" height="720" alt="The danfo on a street of old apartment blocks with lights on in the windows" loading="lazy">
+          <h2 class="sign">Home street</h2>
+          <p class="say">Everybody has light tonight. Enjoy it.</p>
+        </div>
+        <div class="beat" data-beat="5 5.15 6.1 6.35">
+          <img class="still" src="assets/street-off.webp" width="1280" height="720" alt="The same street with every light out" loading="lazy">
+          <h2 class="sign">NEPA has taken light</h2>
+          <p class="say"><span class="when-film">That’s your torch. Look around.</span><span class="when-plain">The whole street goes dark at once.</span></p>
+        </div>
+        <div class="beat" data-beat="6.45 6.65 7.3 7.5">
+          <h2 class="sign">I better pass my neighbour</h2>
+          <p class="say">One generator starts. Then another. Then you can’t hear yourself think.</p>
+        </div>
+        <div class="beat beat--dawn" data-beat="9.35 9.7 10.5 10.9">
+          <h2 class="sign">5:52am</h2>
+          <p class="say">The fishermen are already out. This photograph is real, and so are the next four.</p>
+        </div>
       </div>
-      <p class="touch mono" id="touch" aria-hidden="true">Tap the water</p>
-      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <img class="dawn" src="photos/05-sunrise.webp" width="1024" height="768" alt="Two fishermen standing in a canoe on the Lagos lagoon at sunrise, with the Third Mainland Bridge behind them">
+      <div class="frame leaving" aria-hidden="true"><div class="van"><img src="assets/van.webp" width="946" height="412" alt=""><img class="rim" src="assets/rim.webp" alt=""><img class="rim rim--front" src="assets/rim.webp" alt=""></div></div>
+
+      <section class="bus" id="photos" aria-labelledby="photos-title">
+        <div class="bus__intro">
+          <h2 class="sign" id="photos-title">These nights are real</h2>
+          <p>The danfo trip was made with AI. These were not. Somebody stood outside at night and took each one.</p>
+        </div>
+        <figure class="stop" style="--ratio: 1.78; --at: 22%">
+          <div class="window"><img src="photos/01-lagoon.webp" width="1023" height="575" alt="The tall tower of the Lekki-Ikoyi link bridge lit white, reflected in the dark lagoon"></div>
+          <figcaption><b class="sign">The lagoon, Lekki side</b><span>Photo by Una_Clara, <a href="https://www.flickr.com/photos/104985387@N08/16731002236">CC BY-SA 2.0</a></span></figcaption>
+        </figure>
+        <figure class="stop" style="--ratio: 1.5">
+          <div class="window"><img src="photos/02-bridge.webp" width="1920" height="1080" alt="Roads and slip roads glowing at the end of the Third Mainland Bridge, seen from above"></div>
+          <figcaption><b class="sign">Third Mainland, from above</b><span>Photo by Olusegun Aderogba, <a href="https://commons.wikimedia.org/w/index.php?curid=80035977">CC BY-SA</a></span></figcaption>
+        </figure>
+        <figure class="stop" style="--ratio: 1.3; --at: 35%">
+          <div class="window"><img src="photos/03-maryland.webp" width="1624" height="1038" alt="Statues on orange-lit drums at Maryland, with red trails of traffic below"></div>
+          <figcaption><b class="sign">Maryland, Ikeja</b><span>Photo by Omoeko Media, <a href="https://commons.wikimedia.org/w/index.php?curid=80013700">CC BY-SA</a></span></figcaption>
+        </figure>
+        <figure class="stop" style="--ratio: 1.45">
+          <div class="window"><img src="photos/04-island.webp" width="1920" height="1323" alt="A long line of bridge lights under a deep blue evening sky"></div>
+          <figcaption><b class="sign">The bridge at dusk</b><span>Photo by s.aderogba, <a href="https://commons.wikimedia.org/w/index.php?curid=82493768">CC BY-SA 4.0</a></span></figcaption>
+        </figure>
+        <p class="bus__slogan sign"><span>No condition</span> <span>is permanent</span></p>
+      </section>
     </div>
-  </main>
+  </section>
+</main>
 
-  <footer class="outro">
-    <p class="mono">End of archive</p>
-    <h2>Five plates. <em>Real Lagos.</em></h2>
-    <p class="outro-copy">Five photographs of the city at night, brought to life in code: water that answers your touch, rush hour on demand, rain on Ikorodu Road, a power cut you can trigger yourself, and a sunrise you scroll into being.</p>
-    <ul class="credits mono" id="credits"></ul>
-    <p class="mono outro-by">Made by Akeem Ganikale · <a href="/">Back to the portfolio</a></p>
-  </footer>
-
-  <script src="night.js"></script>
+<footer class="foot">
+  <div class="foot__in">
+    <h2 class="sign">Last bus stop</h2>
+    <div class="foot__notes">
+      <p>Designed and built by Akeem Ganikale. The danfo film was generated with Google Gemini and Flow, then repaired frame by frame in code. It isn’t footage of a real bus or street.</p>
+      <p>The sunrise is by dotun55, <a href="https://www.flickr.com/photos/72767520@N08/32118641672">CC BY-SA 2.0</a>. All five photographs are cropped to fit. The lettering is <a href="https://fonts.google.com/specimen/Danfo">Danfo</a>, a typeface drawn from the lettering on Lagos buses.</p>
+    </div>
+    <p class="foot__links"><a href="#top">Drive it again</a><a href="https://portfolio-sepia-three-81.vercel.app/#lab">Back to the portfolio</a></p>
+  </div>
+</footer>
+<script src="film.js"></script>
 </body>
 </html>

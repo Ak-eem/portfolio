@@ -36,7 +36,7 @@ These live in their own folders in `Desktop/project` and are copied into the por
 | `concepts/bloom-zobo/site` | `/lab/bloom/index.html` | **Bloom**, a zobo brand concept you pour by scrolling |
 | `concepts/current-ev/site` | `/lab/current/index.html` | **Current**, a scroll film of an electric hypercar, with a working booking prototype |
 | `concepts/mira-film` | `/lab/mira-film/index.html` | **Mira, the film**, a scroll-driven launch film |
-| `concepts/lagos-after-dark` | `/lab/after-dark/index.html` | **Lagos After Dark**, an interactive photo essay of Lagos at night |
+| `concepts/lagos-after-dark/site` | `/lab/after-dark/index.html` | **Lagos After Dark**, one danfo's last trip of the night as a scroll film, then real photographs |
 | `apps/vanta-os` | `/work/vanta-os/index.html` | **Vanta OS**, the interface preview for Vanta |
 | `clients/mb-luxe-collection` | `/work/mb-luxe/index.html` | **MB Luxé** redesign, copied in **demo mode** (built-in catalogue, no live database) |
 

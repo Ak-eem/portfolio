@@ -44,9 +44,9 @@ export const lab: LabPiece[] = [
     slug: 'after-dark',
     no: 'L-04',
     title: 'Lagos After Dark',
-    kind: 'Interactive photo essay',
-    line: 'Five real photographs of Lagos at night, brought to life in code: water that ripples at your touch, rush hour on demand, rain on Ikorodu Road and a power cut you can trigger.',
-    tags: ['Creative coding', 'Canvas', 'Photography'],
+    kind: 'Interactive story · Scroll film',
+    line: 'One danfo’s last trip of the night, from 11:40pm to sunrise. NEPA takes light halfway, and your cursor becomes the torch. Then four real photographs of Lagos, in the windows of a passing bus.',
+    tags: ['Storytelling', 'AI film', 'Creative coding'],
     poster: 'lab/posters/after-dark.webp',
   },
 ];

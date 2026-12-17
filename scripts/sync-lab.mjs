@@ -12,7 +12,7 @@ const pieces = [
   { from: 'concepts/bloom-zobo/site', to: 'lab/bloom' },
   { from: 'concepts/current-ev/site', to: 'lab/current' },
   { from: 'concepts/mira-film', to: 'lab/mira-film' },
-  { from: 'concepts/lagos-after-dark', to: 'lab/after-dark' },
+  { from: 'concepts/lagos-after-dark/site', to: 'lab/after-dark' },
   { from: 'apps/vanta-os', to: 'work/vanta-os' },
   // The client store runs in demo mode inside the portfolio: built-in catalogue, no live database.
   { from: 'clients/mb-luxe-collection', to: 'work/mb-luxe', only: ['index.html', 'styles.css', 'store.js', 'config.js', 'images'], config: 'window.MBLUXE = { demo: true };\n' },
