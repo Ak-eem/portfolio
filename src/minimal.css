@@ -136,7 +136,9 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.035em; line-height: 1; text-wr
 .m-about__lead { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -0.025em; color: var(--ink); }
 .m-about__body > p:not(.m-about__lead):not(.m-meta) { color: var(--ink-2); }
 .m-tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.m-tools li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.92rem; color: var(--ink-2); }
+.m-tools li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.92rem; color: var(--ink-2); transition: border-color 0.25s var(--ease), color 0.25s var(--ease); }
+.m-tools li:hover { border-color: var(--ink-2); color: var(--ink); }
+.m-tools svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
 
 /* Contact: one big line */
 .m-contact { padding-block: clamp(110px, 16vw, 200px) clamp(60px, 8vw, 100px); }

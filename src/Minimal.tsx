@@ -7,6 +7,7 @@ import Lenis from 'lenis';
 import { site, stats } from './data/site';
 import { projects, type Project } from './data/projects';
 import { lab } from './data/lab';
+import { toolchain } from './data/stack';
 
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Akeem, I saw your portfolio and I have a project in mind.')}` : '';
 const isExternal = (href: string) => /^https?:/.test(href);
@@ -23,7 +24,8 @@ const SERVICES = [
   { title: 'WhatsApp-first ordering', line: 'Carts, quotes and orders that land in WhatsApp, where your customers already are.', proof: 'MB Luxé, TEB Solar, Mira' },
 ];
 
-const TOOLS = ['React', 'Next.js', 'TypeScript', 'Vite', 'Supabase and Postgres', 'Python', 'GSAP', 'Firebase', 'WhatsApp Cloud API', 'Vercel'];
+/* The same tools list as the dark design (src/data/stack.ts), so the two never drift apart */
+const TOOLS = toolchain.flat();
 
 /* A small card for the rest: picture, name, one line, the links, and the case study folded */
 function SmallCard({ p }: { p: Project }) {
@@ -179,7 +181,12 @@ export default function Minimal() {
             <p className="m-about__lead">I’m {site.first}, founder and lead engineer of Mira, in {site.city.split(',')[0]}. I work end to end: the interface people touch, the server behind it, and the WhatsApp flow customers already use.</p>
             <p>I build safe by default. Shared databases are fenced with row-level security, AI output is treated as untrusted input, and numbers on my pages are ones you can check.</p>
             <p className="m-meta">Tools I use</p>
-            <ul className="m-tools">{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
+            <ul className="m-tools">{TOOLS.map((t) => (
+              <li key={t.name}>
+                {t.path ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.path} /></svg> : null}
+                {t.name}
+              </li>
+            ))}</ul>
           </div>
         </section>
 

@@ -2,12 +2,12 @@ import {
   siTypescript, siJavascript, siReact, siNextdotjs, siNodedotjs, siTailwindcss, siVite, siHtml5, siCss,
   siSupabase, siPostgresql, siFirebase, siVercel, siGithubpages, siGit, siGithub,
   siPython, siFlask, siSocketdotio, siGooglegemini, siWhatsapp, siScikitlearn, siPandas, siNumpy,
-  siJupyter, siGooglecolab,
+  siJupyter, siGooglecolab, siKalilinux,
 } from 'simple-icons';
 
 /**
  * Technologies used across the projects in this portfolio (Mira, Vanta, Sentinel, MB Luxé, the Lab
- * pieces and the portfolio itself). Icons are Simple Icons (CC0); tools without one get a monogram.
+ * pieces and the portfolio itself), plus Kali Linux for security testing. Icons are Simple Icons (CC0); tools without one get a monogram.
  */
 export interface Tech { name: string; path?: string }
 
@@ -24,6 +24,6 @@ export const toolchain: Tech[][] = [
     t('Python', siPython), t('Flask', siFlask), t('Socket.IO', siSocketdotio), t('Playwright'),
     t('Groq'), t('Gemini', siGooglegemini), t('OpenRouter'), t('WhatsApp Cloud API', siWhatsapp), t('Paystack'),
     t('scikit-learn', siScikitlearn), t('pandas', siPandas), t('NumPy', siNumpy), t('Jupyter', siJupyter),
-    t('Google Colab', siGooglecolab), t('MetaTrader 5'),
+    t('Google Colab', siGooglecolab), t('MetaTrader 5'), t('Kali Linux', siKalilinux),
   ],
 ];
