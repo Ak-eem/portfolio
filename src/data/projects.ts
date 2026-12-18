@@ -118,13 +118,13 @@ export const projects: Project[] = [
     name: 'TEB Solar',
     kind: 'Client work · Local business site',
     role: 'Design & build · 2026',
-    lede: 'A site for a solar installer in Onitsha, built for one job: get people to message him on WhatsApp, with a load calculator and a day of sun on the page.',
+    lede: 'A website for a solar installer in Onitsha. Its one job: get people to send him a WhatsApp message asking for a price.',
     brief:
-      'TEB Solar supplies panels, inverters and lithium batteries, installs them and comes back to fix them. His customers find him through phones and word of mouth, not search ads, so the site has to answer “what do I need, and how do I reach him?” quickly. Every page leads to a WhatsApp message with the quote request already written.',
+      'TEB Solar sells solar panels, inverters and batteries, puts them in, and comes back to repair them. Most of his customers find him by phone or through people they know. So the site answers two questions fast: what do I need, and how do I reach him? Every page has a button that opens WhatsApp with the message already typed.',
     build:
-      'A React and Vite site with an energy-flow walkthrough (panels, inverter, battery, home) in plain words, a load calculator where visitors switch on their appliances and see the system size they need, a gallery of his real installations, and an FAQ. A sun arc in the hero follows the time of day. Quote and repair buttons open WhatsApp with the message ready to send.',
+      'The site shows, in simple steps, how power goes from the panels to the battery and into the house. A calculator lets you tick the things you use at home, like a fan, a TV or a fridge, and tells you the size of system you need. There are photos of jobs he has done, answers to common questions, and buttons that open WhatsApp to ask for a price or a repair. The sun at the top of the page moves with the time of day.',
     hard:
-      'It had to look like his business, not a template, and still be fast on a phone with weak data. So the type and colour come from the product itself (solar yellow, inverter-screen readouts, red cable), the photos are his own, and animation is limited to places that explain something, like the flow and the calculator.',
+      'It had to look like his own business, not like every other website, and still open quickly on a phone with a weak network. So the colours come from his products (solar yellow, the numbers on an inverter screen, red cable), the photos are his own, and things only move where it helps explain something.',
     stack: ['React', 'Vite', 'GSAP', 'Motion', 'WhatsApp quotes', 'Vercel'],
     links: [{ label: 'teb-solar.vercel.app', href: 'https://teb-solar.vercel.app' }],
     poster: { src: 'work/teb-solar.webp', url: 'teb-solar.vercel.app', alt: 'TEB Solar homepage: “Solar power for your home” on a solar-yellow page, with a sun arc and a photo of an inverter and lithium battery on a wall.' },
