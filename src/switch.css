@@ -1,16 +1,81 @@
-/* The design switch: the same small pill on both designs, so it never looks like it belongs to one */
-.ds { position: fixed; right: 16px; bottom: 16px; z-index: 9999; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(20, 20, 18, 0.88); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 0.875rem/1 'Cabinet Grotesk', system-ui, sans-serif; }
-.ds button { min-height: 36px; min-width: 56px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: rgba(246, 244, 239, 0.7); font: inherit; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
-.ds button:hover { color: #f6f4ef; }
-.ds button[aria-pressed='true'] { background: #f6f4ef; color: #141412; }
+/* The design switch: a glass pill, the same on both designs.
+   Refraction comes from an SVG displacement filter used as a backdrop filter (Chrome and Edge);
+   everywhere else the second backdrop-filter line is ignored and it stays plain frosted glass. */
+.ds-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.ds {
+  --glass: rgba(255, 255, 255, 0.16);
+  --rim: rgba(255, 255, 255, 0.55);
+  --text: #2a2925;
+  --text-on: #141412;
+  --bead: rgba(255, 255, 255, 0.78);
+  position: fixed; right: 16px; bottom: 16px; z-index: 9999; isolation: isolate;
+  display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.7);
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: url(#ds-glass) blur(1.5px) saturate(1.9) brightness(1.06);
+  border: 1px solid var(--rim);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 14px 34px rgba(0, 0, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+  font: 600 0.875rem/1 'Cabinet Grotesk', system-ui, sans-serif;
+  transform-origin: 70% 60%;
+  transition: transform 0.14s cubic-bezier(0.3, 0, 0.6, 1);
+}
+/* A specular sheen across the top of the glass */
+.ds::after { content: ''; position: absolute; inset: 1px; z-index: 2; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 46%),
+              radial-gradient(120% 90% at 18% -10%, rgba(255, 255, 255, 0.5), transparent 55%); mix-blend-mode: soft-light; }
+
+/* Light design: a fine dark hairline and a little more frost, so the glass reads against off-white paper */
+html[data-design='light'] .ds { --glass: rgba(255, 255, 255, 0.42); box-shadow:
+    0 0 0 0.5px rgba(20, 20, 18, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(20, 20, 18, 0.08),
+    0 14px 34px rgba(20, 20, 18, 0.16),
+    0 2px 6px rgba(20, 20, 18, 0.1); }
+html[data-design='light'] .ds__bead { background: #141412; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 10px rgba(20, 20, 18, 0.28); }
+html[data-design='light'] .ds button[aria-pressed='true'] { color: #f6f4ef; }
+
+/* Smoky glass on the dark design */
+html[data-design='dark'] .ds { --glass: rgba(20, 20, 18, 0.28); --rim: rgba(255, 255, 255, 0.28); --text: rgba(246, 244, 239, 0.78); --text-on: #141412; --bead: rgba(246, 244, 239, 0.9); }
+
+.ds button { position: relative; z-index: 1; min-height: 36px; min-width: 60px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font: inherit; cursor: pointer; transition: color 0.3s ease; -webkit-tap-highlight-color: transparent; }
+.ds button[aria-pressed='true'] { color: var(--text-on); }
 .ds button:focus-visible { outline: 2px solid #ff5b22; outline-offset: 2px; }
+
+/* The bead slides to your choice, overshooting a little */
+.ds__bead { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px;
+  background: var(--bead);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(0, 0, 0, 0.08), 0 3px 10px rgba(0, 0, 0, 0.16);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.5, 1); }
+.ds[data-on='dark'] .ds__bead { transform: translateX(100%); }
+
+/* Press: squish down while held; release: spring back past full size, then settle */
+.ds:active { transform: scale(0.93, 0.86); }
+.ds.is-squish { animation: ds-squish 0.62s cubic-bezier(0.3, 0, 0.3, 1); }
+@keyframes ds-squish {
+  0% { transform: scale(0.93, 0.86); }
+  30% { transform: scale(1.08, 1.1); }
+  52% { transform: scale(0.97, 0.96); }
+  72% { transform: scale(1.02, 1.02); }
+  100% { transform: scale(1, 1); }
+}
+
 /* A short fade while the other design loads */
 html.ds-leaving body { opacity: 0; transition: opacity 0.25s ease; }
-@media (prefers-reduced-motion: reduce) { html.ds-leaving body { transition: none; } }
-/* Phones: only the design you are not on, as one small button, so it covers less of the page */
+
 @media (max-width: 600px) {
-  .ds { right: 12px; bottom: 12px; padding: 3px; }
-  .ds button[aria-pressed='true'] { display: none; }
-  .ds button { min-height: 34px; min-width: 0; padding: 0 14px; color: #f6f4ef; }
-  .ds button::before { content: 'Switch to '; opacity: 0.7; }
+  .ds { right: 12px; bottom: 12px; padding: 4px; font-size: 0.8125rem; }
+  .ds button { min-height: 34px; min-width: 52px; padding: 0 12px; }
+  .ds__bead { top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds, .ds__bead { transition: none; }
+  .ds.is-squish, .ds:active { animation: none; transform: none; }
+  html.ds-leaving body { transition: none; }
 }
