@@ -22,10 +22,25 @@ const SERVICES = [
   { title: 'Website redesigns', line: 'A site that looks like your business, loads fast on a phone and turns visitors into messages.', proof: 'MB Luxé, TEB Solar' },
   { title: 'Web apps and AI tools', line: 'From the interface to the database: dashboards, booking flows and assistants that answer from your own data.', proof: 'Mira, Hop' },
   { title: 'WhatsApp-first ordering', line: 'Carts, quotes and orders that land in WhatsApp, where your customers already are.', proof: 'MB Luxé, TEB Solar, Mira' },
+  { title: 'Security testing', line: 'I test your site or app the way an attacker would, with Kali Linux, then help you fix what I find.', proof: 'See the audit of my own platform below' },
 ];
 
 /* The same tools list as the dark design (src/data/stack.ts), so the two never drift apart */
 const TOOLS = toolchain.flat();
+
+/* Security testing: what I check, and an audit of my own platform (the same facts as the dark design's Security section) */
+const CHECKS = [
+  { t: 'Sign-in and sessions', d: 'Who gets in, how long they stay signed in, and what happens after they leave.' },
+  { t: 'Access to records', d: 'Whether one user can reach another user’s data by changing an ID or a link.' },
+  { t: 'Separation between businesses', d: 'Where several customers share one system, each stays fenced off.' },
+  { t: 'Injection', d: 'Whether typed input can become database queries, commands or AI instructions.' },
+  { t: 'Payments and orders', d: 'Whether a price, a status or a step in the flow can be skipped or altered.' },
+];
+const FINDINGS = [
+  { t: 'Prompt injection', d: 'Resisted' },
+  { t: 'Cross-business data exposure', d: 'Resisted' },
+  { t: 'SQL injection', d: 'Mitigated with parameterised queries' },
+];
 
 /* A small card for the rest: picture, name, one line, the links, and the case study folded */
 function SmallCard({ p }: { p: Project }) {
@@ -112,7 +127,7 @@ export default function Minimal() {
       <header className="m-head">
         <a className="m-name" href="#top">{site.first} {site.last}</a>
         <nav className="m-nav" aria-label="Sections">
-          <a href="#work">Work</a><a href="#lab">Lab</a><a href="#about">About</a>
+          <a href="#work">Work</a><a href="#security">Security</a><a href="#lab">Lab</a><a href="#about">About</a>
         </nav>
         <a className="m-btn m-btn--small" href="#contact">Hire me</a>
       </header>
@@ -151,10 +166,27 @@ export default function Minimal() {
                 <span className="m-services__n">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{s.title}</h3>
                 <p>{s.line}</p>
-                <p className="m-meta">Like {s.proof}</p>
+                <p className="m-meta">{s.proof.startsWith('See') ? s.proof : `Like ${s.proof}`}</p>
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="m-section m-sec" id="security" aria-labelledby="m-sec-title">
+          <div className="m-section__head reveal">
+            <h2 id="m-sec-title">Security testing</h2>
+            <p>I test the places where customer data meets shared systems, the way an attacker would, using Kali Linux and adversarial scenarios.</p>
+          </div>
+          <div className="m-sec__grid">
+            <ol className="m-sec__checks">
+              {CHECKS.map((c) => <li key={c.t} className="reveal"><h3>{c.t}</h3><p>{c.d}</p></li>)}
+            </ol>
+            <div className="m-sec__report reveal">
+              <p className="m-sec__label">Audit of my own production platform</p>
+              <dl>{FINDINGS.map((f) => <div key={f.t}><dt>{f.t}</dt><dd>{f.d}</dd></div>)}</dl>
+              <p className="m-sec__note">These findings are from my own system, not client engagements.</p>
+            </div>
+          </div>
         </section>
 
         <section className="m-section" id="lab" aria-labelledby="m-lab-title">
