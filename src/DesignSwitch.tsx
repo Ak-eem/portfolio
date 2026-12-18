@@ -2,18 +2,15 @@
  * The Light / Dark design switch, shown on both designs: a glass pill that refracts the page behind it,
  * with a bead that slides to your choice. Pressing squishes the pill and it springs back.
  * Each design has its own global stylesheet, so switching saves the choice and reloads the page
- * into the other one, rather than stacking both stylesheets. A link can force one: ?design=light or ?design=dark.
+ * into the other one, rather than stacking both stylesheets. Light is always the default; ?design=dark opens Dark.
  */
 import { useRef, useState } from 'react';
 
 export type Design = 'light' | 'dark';
 
-const KEY = 'portfolio-design';
-
+/* Every visit opens in Light. Only the link itself (?design=dark, which the switch sets) shows Dark. */
 export function pickDesign(): Design {
-  const asked = new URLSearchParams(location.search).get('design');
-  if (asked === 'light' || asked === 'dark') return asked;
-  try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
+  return new URLSearchParams(location.search).get('design') === 'dark' ? 'dark' : 'light';
 }
 
 /* The lens: a displacement map whose red channel runs left to right and green top to bottom,
@@ -40,7 +37,6 @@ export default function DesignSwitch({ current }: { current: Design }) {
     squish();
     if (next === current) return;
     setOn(next);
-    try { localStorage.setItem(KEY, next); } catch { /* private mode: the URL still carries it */ }
     const url = new URL(location.href);
     url.searchParams.set('design', next);
     url.hash = '';
