@@ -174,8 +174,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .shelf .top{margin-bottom:0}
 .arrows{display:flex;margin-right:-12px}
 .arrows .icon:disabled{color:color-mix(in srgb,var(--on) 38%,var(--wall));cursor:not-allowed}
-.ledge{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,27vw,380px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(var(--pad),(100vw - var(--max))/2 + var(--pad));padding-inline:max(var(--pad),(100vw - var(--max))/2 + var(--pad));overscroll-behavior-x:contain;scrollbar-width:none;background:linear-gradient(var(--floor),var(--floor)) 0 calc(var(--h) - 26px)/100% 26px no-repeat,linear-gradient(color-mix(in srgb,var(--floor) 78%,var(--ink)) 0 0) 0 var(--h)/100% 10px no-repeat,linear-gradient(var(--cast),var(--sun-0)) 0 calc(var(--h) + 10px)/100% 26px no-repeat}
-.ledge::-webkit-scrollbar{display:none}
+.ledge{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,27vw,380px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(var(--pad),(100vw - var(--max))/2 + var(--pad));padding-inline:max(var(--pad),(100vw - var(--max))/2 + var(--pad));overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--on) 45%,var(--wall)) transparent;cursor:grab;background:linear-gradient(var(--floor),var(--floor)) 0 calc(var(--h) - 26px)/100% 26px no-repeat,linear-gradient(color-mix(in srgb,var(--floor) 78%,var(--ink)) 0 0) 0 var(--h)/100% 10px no-repeat,linear-gradient(var(--cast),var(--sun-0)) 0 calc(var(--h) + 10px)/100% 26px no-repeat}
+.ledge::-webkit-scrollbar{height:6px}.ledge::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--on) 45%,var(--wall));border-radius:3px}
+.ledge.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.ledge.drag a{pointer-events:none}.ledge img{-webkit-user-drag:none}
 .ledge:focus-visible{outline-offset:-4px}
 .ledge li{scroll-snap-align:start}
 .ledge li>a:not(.btn){display:block;text-decoration:none}

@@ -124,6 +124,15 @@ if (hero) {
     const ends = () => { $('[data-slide="-1"]').disabled = ledge.scrollLeft < 8; $('[data-slide="1"]').disabled = ledge.scrollLeft > ledge.scrollWidth - ledge.clientWidth - 8 };
     $$('[data-slide]').forEach(b => b.addEventListener('click', () => ledge.scrollBy({ left: b.dataset.slide * ledge.clientWidth * .6, behavior: calm.matches ? 'auto' : 'smooth' })));
     ledge.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+    /* mouse: the wheel moves along the shelf until an end, and the shelf can be dragged */
+    ledge.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const max = ledge.scrollWidth - ledge.clientWidth; if ((e.deltaY > 0 && ledge.scrollLeft < max - 1) || (e.deltaY < 0 && ledge.scrollLeft > 1)) { e.preventDefault(); ledge.scrollLeft += e.deltaY } }, { passive: false });
+    let x0 = 0, s0 = 0, down = false, moved = false;
+    ledge.addEventListener('dragstart', e => e.preventDefault());
+    addEventListener('pointercancel', () => { down = false; ledge.classList.remove('drag') });
+    ledge.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); down = true; moved = false; x0 = e.clientX; s0 = ledge.scrollLeft });
+    addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - x0; if (!moved && Math.abs(d) > 6) { moved = true; ledge.classList.add('drag') } if (moved) ledge.scrollLeft = s0 - d });
+    addEventListener('pointerup', () => { if (!down) return; down = false; if (moved) { const l = ledge.scrollLeft; ledge.classList.remove('drag'); ledge.scrollLeft = l } });
+    ledge.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false } }, true);
   }
 
   /* where are you wearing it to */
