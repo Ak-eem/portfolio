@@ -246,4 +246,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-sepia-three-81.vercel.app/sitemap.xml
+Sitemap: https://ak-eem.github.io/portfolio/sitemap.xml
