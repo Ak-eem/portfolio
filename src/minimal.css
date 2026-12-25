@@ -170,7 +170,45 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.035em; line-height: 1; text-wr
 .js-reveal .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
+/* December offer: the strip above the menu */
+.m-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; padding: 10px var(--gutter); background: var(--ink); color: var(--paper); font-size: 0.98rem; text-align: center; }
+.m-strip b { color: var(--signal); font-weight: 700; }
+.m-strip a { display: inline-flex; align-items: center; min-height: 36px; color: var(--paper); font-weight: 500; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.m-strip a:hover { color: var(--signal); }
+.m-strip a:focus-visible { outline-color: var(--signal); }
+
+.m-strip__left { padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 14%, transparent); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+
+/* Countdown in the offer card */
+.m-count { display: grid; gap: 8px; width: 100%; padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--paper) 16%, transparent); }
+.m-count__label { font-size: 0.9rem; color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.m-count__cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.m-count__cells > span { display: grid; gap: 10px; justify-items: center; padding: 14px 4px 10px; border-radius: 12px; background: color-mix(in srgb, var(--paper) 9%, transparent); font-size: 0.8rem; color: color-mix(in srgb, var(--paper) 72%, transparent); }
+.m-count__cells > span > b { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; line-height: 1; color: var(--paper); font-variant-numeric: tabular-nums; }
+
+/* Festive snow (Snow.tsx): part of the opening section, full width, behind the words, scrolls with the page */
+.m-hero { position: relative; isolation: isolate; }
+.m-snow { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; height: 100%; translate: -50% 0; z-index: -1; pointer-events: none; }
+.m-snow__toggle { position: absolute; right: var(--gutter); top: 16px; z-index: 2; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--paper) 90%, transparent); color: var(--ink); font: 500 0.9rem/1 var(--sans); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease); }
+.m-snow__toggle:hover { background: var(--paper-2); border-color: var(--ink); }
+
+/* December offer: the section */
+.m-offer__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.m-offer__price { display: grid; gap: 12px; justify-items: start; padding: clamp(24px, 3vw, 36px); border-radius: var(--radius); background: var(--ink); color: var(--paper); }
+.m-offer__label { font-size: 0.95rem; color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.m-offer__amount { font-size: clamp(3rem, 7vw, 5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--signal); font-variant-numeric: tabular-nums; }
+.m-offer__was { color: color-mix(in srgb, var(--paper) 82%, transparent); }
+.m-offer__alt { padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--paper) 16%, transparent); color: var(--paper); }
+.m-offer__cta { margin-top: 8px; background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.m-offer__cta:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.m-offer__details { display: grid; gap: 14px; padding: clamp(24px, 3vw, 36px); border-radius: var(--radius); background: var(--paper-2); }
+.m-offer__details h3 { font-size: 1.4rem; letter-spacing: -0.03em; }
+.m-offer__details h3:not(:first-child) { margin-top: 12px; }
+.m-offer__details p { color: var(--ink-2); }
+.m-offer__list { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-2); }
+
 @media (max-width: 900px) {
+  .m-offer__grid { grid-template-columns: minmax(0, 1fr); }
   .m-section__head { grid-template-columns: minmax(0, 1fr); }
   .m-section__head p { justify-self: start; }
   .m-work__item { grid-template-columns: minmax(0, 1fr); }
