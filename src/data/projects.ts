@@ -36,7 +36,6 @@ export const projects: Project[] = [
     stack: ['Next.js 16', 'TypeScript', 'Supabase', 'Postgres RLS', 'Groq', 'Gemini', 'WhatsApp Cloud API', 'Paystack', 'Vercel'],
     links: [
       { label: 'miraapp.com.ng', href: 'https://miraapp.com.ng' },
-      { label: 'Live demo', href: 'https://mira-eight-tau.vercel.app/' },
     ],
     poster: { src: 'work/mira.webp', url: 'miraapp.com.ng', alt: 'Mira’s homepage: “Every customer question, answered with confidence.”' },
   },
@@ -125,8 +124,8 @@ export const projects: Project[] = [
       'The site shows, in simple steps, how power goes from the panels to the battery and into the house. A calculator lets you tick the things you use at home, like a fan, a TV or a fridge, and tells you the size of system you need. There are photos of jobs he has done, answers to common questions, and buttons that open WhatsApp to ask for a price or a repair. The sun at the top of the page moves with the time of day.',
     hard:
       'It had to look like his own business, not like every other website, and still open quickly on a phone with a weak network. So the colours come from his products (solar yellow, the numbers on an inverter screen, red cable), the photos are his own, and things only move where it helps explain something.',
-    stack: ['React', 'Vite', 'GSAP', 'Motion', 'WhatsApp quotes', 'Vercel'],
-    links: [{ label: 'teb-solar.vercel.app', href: 'https://teb-solar.vercel.app' }],
-    poster: { src: 'work/teb-solar.webp', url: 'teb-solar.vercel.app', alt: 'TEB Solar homepage: “Solar power for your home” on a solar-yellow page, with a sun arc and a photo of an inverter and lithium battery on a wall.' },
+    stack: ['React', 'Vite', 'GSAP', 'Motion', 'WhatsApp quotes', 'GitHub Pages'],
+    links: [{ label: 'ak-eem.github.io/teb-solar-site', href: 'https://ak-eem.github.io/teb-solar-site/' }],
+    poster: { src: 'work/teb-solar.webp', url: 'ak-eem.github.io/teb-solar-site', alt: 'TEB Solar homepage: “Solar power for your home” on a solar-yellow page, with a sun arc and a photo of an inverter and lithium battery on a wall.' },
   },
 ];

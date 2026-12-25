@@ -2,7 +2,7 @@
 
 > Akeem Ganikale is a Lagos-based engineer, founder and lead engineer of Mira (https://miraapp.com.ng), an AI customer-service platform. He designs and builds AI products, real-time systems and the interfaces on top.
 
-The live site is the source of truth: https://portfolio-sepia-three-81.vercel.app/
+The live site is the source of truth: https://ak-eem.github.io/portfolio/
 
 ## Case studies
 
