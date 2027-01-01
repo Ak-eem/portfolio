@@ -1,6 +1,12 @@
 # Please do not scrape, copy or train AI on this site.
 # Search engines and link previews are welcome. Everything listed below is not.
 
+# Allow social link previews to read the Open Graph metadata.
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: meta-externalfetcher
+Allow: /
+
 User-agent: __usage_ai-training
 User-agent: AddSearchBot
 User-agent: AgentDataBot
@@ -147,7 +153,6 @@ User-agent: Linguee Bot
 User-agent: LinkupBot
 User-agent: Manus-User
 User-agent: meta-externalagent
-User-agent: meta-externalfetcher
 User-agent: meta-webindexer
 User-agent: MiniMaxAgent
 User-agent: MistralAI-Index
