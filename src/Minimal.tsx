@@ -8,8 +8,6 @@ import { site, stats } from './data/site';
 import { projects, type Project } from './data/projects';
 import { lab } from './data/lab';
 import { toolchain } from './data/stack';
-import Snow from './Snow';
-import { Countdown, useOfferLeft, shortLeft } from './Countdown';
 
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Akeem, I saw your portfolio and I have a project in mind.')}` : '';
 const isExternal = (href: string) => /^https?:/.test(href);
@@ -27,7 +25,7 @@ const SERVICES = [
   { title: 'Security testing', line: 'I test your site or app the way an attacker would, with Kali Linux, then help you fix what I find.', proof: 'See the audit of my own platform below' },
 ];
 
-/* December 2026 offer: the same price and terms Akeem quotes clients on WhatsApp */
+/* New year 2027 offer: the same price and terms Akeem quotes clients on WhatsApp */
 const OFFER_INCLUDES = [
   'Your own design, built with your photos and prices',
   'A WhatsApp order button on every product',
@@ -35,7 +33,7 @@ const OFFER_INCLUDES = [
   'Your address, opening hours and directions',
   'Live on your own web address',
 ];
-const waOffer = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Akeem, I saw your December website offer and I’m interested.')}` : '';
+const waOffer = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Akeem, I saw your new year website offer and I’m interested.')}` : '';
 
 /* The same tools list as the dark design (src/data/stack.ts), so the two never drift apart */
 const TOOLS = toolchain.flat();
@@ -116,8 +114,8 @@ function Card({ p, i }: { p: Project; i: number }) {
 }
 
 export default function Minimal() {
-  const ms = useOfferLeft();
-  const offerOn = ms > 0;
+  const OFFER_END = Date.UTC(2027, 0, 31, 22, 59, 59); // 31 Jan 2027, 23:59:59 Lagos
+  const offerOn = Date.now() < OFFER_END;
   useEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Smooth wheel scrolling on mouse and trackpad; phones keep their own native scrolling
@@ -138,7 +136,7 @@ export default function Minimal() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      {offerOn && <p className="m-strip"><span>December offer: a business website for <b>₦100,000</b></span><span className="m-strip__left">{shortLeft(ms)}</span><a href="#offer">See the offer</a></p>}
+      {offerOn && <p className="m-strip"><span>New year offer: a business website for <b>₦100,000</b> — January only</span><a href="#offer">See the offer</a></p>}
       <header className="m-head">
         <a className="m-name" href="#top">{site.first} {site.last}</a>
         <nav className="m-nav" aria-label="Sections">
@@ -149,7 +147,6 @@ export default function Minimal() {
 
       <main id="main">
         <section className="m-hero" id="top" aria-labelledby="m-hero-title">
-          <Snow />
           <p className="m-meta reveal">{site.city}</p>
           <h1 id="m-hero-title" className="reveal">I design and build websites and products for businesses in Nigeria.</h1>
           <p className="m-hero__line reveal">Founder of Mira, an AI front desk for businesses. Team leader on Hop, 1st place in the Claude Builder Club challenge at Miva, 2026.</p>
@@ -165,17 +162,17 @@ export default function Minimal() {
         {offerOn && (
         <section className="m-section m-offer" id="offer" aria-labelledby="m-offer-title">
           <div className="m-section__head reveal">
-            <h2 id="m-offer-title">December offer</h2>
-            <p>For small businesses that want a proper website before the new year.</p>
+            <h2 id="m-offer-title">New year offer</h2>
+            <p>For small businesses that want a proper website this January.</p>
           </div>
           <div className="m-offer__grid">
             <div className="m-offer__price reveal">
               <p className="m-offer__label">A full business website</p>
               <p className="m-offer__amount">₦100,000</p>
               <p className="m-offer__was">Usually ₦200,000 to ₦300,000.</p>
-              <Countdown ms={ms} />
+              
               <p className="m-offer__alt">Just starting out? A one-page site with your 10 best items is ₦80,000.</p>
-              {waOffer && <a className="m-btn m-offer__cta" href={waOffer} target="_blank" rel="noopener noreferrer">Ask about the December price</a>}
+              {waOffer && <a className="m-btn m-offer__cta" href={waOffer} target="_blank" rel="noopener noreferrer">Ask about the new year price</a>}
             </div>
             <div className="m-offer__details reveal">
               <h3>What you get</h3>
@@ -273,7 +270,7 @@ export default function Minimal() {
       </main>
 
       <footer className="m-foot">
-        <span>© 2026 {site.name}, {site.city}</span>
+        <span>© 2027 {site.name}, {site.city}</span>
         <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
       </footer>
     </>
