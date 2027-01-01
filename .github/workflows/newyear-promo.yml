@@ -1,0 +1,28 @@
+name: newyear-promo
+on:
+  push:
+    branches: [chore/newyear-promo]
+    paths:
+      - 'scripts/patch-newyear.cjs'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/patch-newyear.cjs
+      - run: npm ci || npm install
+      - run: npm run build
+      - name: Check build output and commit
+        run: |
+          grep -rq "New year offer" dist || (echo 'MISSING new promo in dist'; exit 1)
+          if grep -rq "December offer" dist; then echo 'STILL December offer in dist'; exit 1; fi
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -A
+          git commit -m 'Replace the December offer with a January new year offer; remove the countdown and snow'
+          git push
