@@ -1,0 +1,35 @@
+name: seo-fixes
+on:
+  push:
+    branches: [chore/seo-fixes]
+    paths:
+      - 'scripts/patch-seo.cjs'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/patch-seo.cjs
+      - run: npm ci || npm install
+      - name: Build PNG icons from favicon.svg
+        run: |
+          npm i -D sharp --no-save
+          node -e "const s=require('sharp');(async()=>{await s('public/favicon.svg',{density:600}).resize(96,96).png().toFile('public/favicon.png');await s('public/favicon.svg',{density:600}).resize(180,180).png().toFile('public/apple-touch-icon.png');console.log('icons ok');})()"
+      - run: npm run build
+      - name: Verify dist and commit
+        run: |
+          grep -q 'og:site_name' dist/index.html || (echo 'MISSING og:site_name in dist'; exit 1)
+          grep -q './favicon.png' dist/index.html || (echo 'MISSING favicon.png link in dist'; exit 1)
+          if grep -q '"/favicon.svg"' dist/index.html; then echo 'root-absolute favicon still in dist'; exit 1; fi
+          ls -l dist/favicon.png dist/apple-touch-icon.png
+          git checkout -- package.json package-lock.json 2>/dev/null || true
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add og:site_name, WebSite structured data and PNG favicons; use relative icon path'
+          git push
