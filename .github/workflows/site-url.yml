@@ -1,0 +1,127 @@
+name: site-url
+
+on:
+  push:
+    branches: [chore/site-url]
+    paths:
+      - '.github/workflows/site-url.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check current vite config options
+        run: |
+          set -euo pipefail
+          test -f vite.config.ts
+          grep -qF "base: './'" vite.config.ts || { echo 'FAIL: base: ./ missing before patch'; exit 1; }
+          grep -qF "react()" vite.config.ts || { echo 'FAIL: react plugin missing before patch'; exit 1; }
+
+      - name: Patch vite.config.ts with the site-url plugin
+        run: |
+          set -euo pipefail
+          cat > vite.config.ts <<'EOF'
+          import { defineConfig } from 'vite';
+          import react from '@vitejs/plugin-react';
+
+          // index.html hardcodes the GitHub Pages origin in the head (canonical, og:url,
+          // og:image, twitter:image and the JSON-LD urls). At build time this plugin
+          // rewrites every absolute occurrence of it to the host serving this build:
+          //   SITE_URL -> VERCEL_PROJECT_PRODUCTION_URL / VERCEL -> GitHub Pages.
+          const GITHUB_PAGES_URL = 'https://ak-eem.github.io/portfolio/';
+          const DEFAULT_VERCEL_URL = 'https://portfolio-sepia-three-81.vercel.app/';
+
+          type EnvVars = Record<string, string | undefined>;
+
+          const env: EnvVars = (globalThis as unknown as { process?: { env?: EnvVars } }).process?.env ?? {};
+
+          function withTrailingSlash(url: string): string {
+            return url.replace(/\/+$/, '') + '/';
+          }
+
+          function resolveSiteUrl(): string {
+            if (env.SITE_URL) return withTrailingSlash(env.SITE_URL);
+            const vercelHost = env.VERCEL_PROJECT_PRODUCTION_URL;
+            if (vercelHost) return withTrailingSlash('https://' + vercelHost.replace(/^https?:\/\//, ''));
+            if (env.VERCEL) return DEFAULT_VERCEL_URL;
+            return GITHUB_PAGES_URL;
+          }
+
+          export default defineConfig({
+            // Relative, so the same build works at the root on Vercel and under
+            // /portfolio/ on GitHub Pages.
+            base: './',
+            plugins: [
+              react(),
+              {
+                name: 'site-url',
+                transformIndexHtml(html: string) {
+                  const siteUrl = resolveSiteUrl();
+                  return siteUrl === GITHUB_PAGES_URL ? html : html.split(GITHUB_PAGES_URL).join(siteUrl);
+                },
+              },
+            ],
+          });
+          EOF
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build with the default (GitHub Pages) host
+        run: npm run build
+
+      - name: Build with SITE_URL pointing at Vercel
+        run: SITE_URL=https://portfolio-sepia-three-81.vercel.app npx vite build --outDir dist-vercel
+
+      - name: Verify built head URLs
+        run: |
+          set -euo pipefail
+          GH='https://ak-eem.github.io/portfolio/'
+          VC='https://portfolio-sepia-three-81.vercel.app/'
+          grep -qF "$GH" dist/index.html || { echo 'FAIL: github host missing from dist/index.html'; exit 1; }
+          if grep -qF "$VC" dist/index.html; then echo 'FAIL: vercel host present in dist/index.html'; exit 1; fi
+          grep -qF "$VC" dist-vercel/index.html || { echo 'FAIL: vercel host missing from dist-vercel/index.html'; exit 1; }
+          if grep -qF "$GH" dist-vercel/index.html; then echo 'FAIL: github host still present in dist-vercel/index.html'; exit 1; fi
+          node -e '
+          const fs = require("fs");
+          const readLd = (file) => {
+            const html = fs.readFileSync(file, "utf8");
+            const m = html.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/);
+            if (!m) throw new Error("no JSON-LD block in " + file);
+            return JSON.parse(m[1]);
+          };
+          const defLd = readLd("dist/index.html");
+          const verLd = readLd("dist-vercel/index.html");
+          const defJson = JSON.stringify(defLd);
+          const verJson = JSON.stringify(verLd);
+          if (!defJson.includes("https://ak-eem.github.io/portfolio/")) throw new Error("default JSON-LD lost the github host");
+          if (verJson.includes("ak-eem.github.io")) throw new Error("vercel JSON-LD still has the github host");
+          if (!verJson.includes("https://portfolio-sepia-three-81.vercel.app/")) throw new Error("vercel JSON-LD missing the vercel host");
+          console.log("JSON-LD parses in both builds:", verLd.map((e) => e["@type"]).join(", "));
+          '
+          echo '--- head URLs in dist-vercel/index.html ---'
+          grep -oE 'https://[a-z0-9./-]+' dist-vercel/index.html | sort -u
+          echo '--- head URLs in dist/index.html ---'
+          grep -oE 'https://[a-z0-9./-]+' dist/index.html | sort -u
+          rm -rf dist-vercel
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          rm -rf dist-vercel
+          test ! -e dist-vercel
+          git checkout -- package.json package-lock.json 2>/dev/null || true
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -A
+          git commit -m 'Resolve head URLs to the serving host at build time via a Vite plugin'
+          git push
